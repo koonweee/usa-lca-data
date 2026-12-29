@@ -288,3 +288,14 @@ The opt-in PostgreSQL field integration suite additionally requires the backend 
 built first (`npm run build` in `graphql-server`) and a disposable test database role
 with CREATE DATABASE permission. It creates/removes a dedicated database and exercises
 the actual GraphQL resolvers as well as migration and import behavior.
+
+### Organization-only updates
+
+Review exact aliases in `src/seed/organizations.json` and add local assets in
+`react-client/public/brands`. Keys resolve to SVG by default. List PNG, ICO and JPG
+filenames in `react-client/src/features/explorer/rasterLogos.json`. Run `npm run seed:organizations` with the target
+`DATABASE_URL` to preview the link count in a rolled-back transaction.
+Use `npm run seed:organizations -- --apply` to commit missing rows and
+never-linked employers. Recheck for zero additions. This preserves edits,
+revocations and filing timestamps. Refresh the static site with a web release
+after the API cache expires. The scheduled importer uses these same mappings.

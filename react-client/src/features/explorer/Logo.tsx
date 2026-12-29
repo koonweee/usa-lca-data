@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { Building2 } from "lucide-react";
+import raster from "./rasterLogos.json";
+
+const files = new Map(Object.entries(raster));
+
 export default function Logo({
   name,
   suggestion = false,
@@ -20,7 +24,7 @@ export default function Logo({
       {key ? (
         <img
           onError={() => setFailed(key)}
-          src={"/brands/" + key + ".svg"}
+          src={"/brands/" + (files.get(key) ?? key + ".svg")}
           alt=""
         />
       ) : (

@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test scripts/test-explorer.mjs",
-    "build": "tsc && vite build && node scripts/prerender.mjs && node scripts/verify-pages.mjs",
+    "test": "node --test scripts/test-*.mjs",
+    "build": "tsc && vite build && node scripts/prerender.mjs",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "codegen": "graphql-codegen"

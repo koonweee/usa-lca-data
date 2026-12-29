@@ -108,12 +108,16 @@ em {
   color: var(--sub);
 }
 .navitem.active,
-.navitem:hover,
-.link,
-footer button:hover,
-.icon:hover,
-.thead button:hover {
+.link {
   color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .navitem:hover,
+  footer button:hover,
+  .icon:hover,
+  .thead button:hover {
+    color: var(--accent);
+  }
 }
 .navitem.active:after,
 .tabs [aria-pressed="true"]:after {
@@ -213,8 +217,10 @@ input::placeholder {
   height: 48px;
   color: white;
 }
-.primary:hover {
-  background: #a32c21;
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: #a32c21;
+  }
 }
 .suggest {
   position: absolute;
@@ -248,7 +254,6 @@ input::placeholder {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.suggest button:hover,
 .suggest button[aria-selected="true"] {
   background: var(--soft);
   color: var(--accent);
@@ -288,7 +293,7 @@ footer,
   font-size: 1.15rem;
   letter-spacing: -0.015em;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .tabs button:hover {
     color: var(--ink);
   }
@@ -322,11 +327,6 @@ footer,
 .select svg {
   color: #515154;
 }
-.select:hover,
-.export:hover {
-  background: #fafafa;
-  border-color: #bcbcbf;
-}
 .select.selected,
 .tags button:not(.link) {
   background: var(--soft);
@@ -341,8 +341,10 @@ footer,
   flex: none;
   padding: 0;
 }
-.icon:hover {
-  background: var(--soft);
+@media (hover: hover) and (pointer: fine) {
+  .icon:hover {
+    background: var(--soft);
+  }
 }
 .export {
   color: #515154;
@@ -427,9 +429,15 @@ footer button {
   opacity: 0;
   transition: opacity 0.13s ease;
 }
-.entry:is(:hover, :focus-within)::before,
-.recent:is(:hover, :focus-visible)::before {
+.entry:has(.name:focus-visible)::before,
+.recent:focus-visible::before {
   opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .entry:hover::before,
+  .recent:hover::before {
+    opacity: 1;
+  }
 }
 .identity {
   gap: 16px;
@@ -483,8 +491,10 @@ footer button {
   outline-offset: -2px;
   border-radius: 7px;
 }
-.entry:hover .name {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .entry:hover .name {
+    color: var(--accent);
+  }
 }
 .loc {
   margin-top: 5px;
@@ -577,7 +587,6 @@ footer {
   min-width: 33px;
   border-radius: 7px;
 }
-#pages button:hover,
 #pages [aria-current] {
   background: var(--soft);
   color: var(--accent);
@@ -606,6 +615,10 @@ dialog {
   box-shadow: -12px 0 50px #10101215;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+/* Initial focus belongs to the panel. Tab moves to its close control. */
+#drawer:focus {
+  outline: none;
 }
 dialog::backdrop {
   background: #13131555;
@@ -1328,11 +1341,6 @@ dd {
   .entry {
     border-color: var(--line);
   }
-  .select:hover,
-  .export:hover {
-    border-color: #68686b;
-    background: #303032;
-  }
   .entry::before,
   .recent::before {
     background: #202023;
@@ -1404,8 +1412,8 @@ dd {
 .searchAction svg {
   color: var(--muted);
 }
-.searchAction:is(:hover, :focus-visible),
-.searchAction:is(:hover, :focus-visible) svg {
+.searchAction:focus-visible,
+.searchAction:focus-visible svg {
   color: var(--ink);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1414,7 +1422,7 @@ dd {
       transform 0.16s ease,
       color 0.16s ease;
   }
-  .searchAction:is(:hover, :focus-visible) svg {
+  .searchAction:focus-visible svg {
     transform: translateX(3px);
   }
 }
@@ -1445,9 +1453,7 @@ dd {
   gap: 26px;
 }
 .controls .select,
-.controls .export,
-.controls .select:hover,
-.controls .export:hover {
+.controls .export {
   border: none;
   background: transparent;
   padding: 0;
@@ -1456,8 +1462,6 @@ dd {
   box-shadow: none;
   font-weight: 500;
 }
-.controls .select:hover,
-.controls .export:hover,
 .controls .selected {
   color: var(--accent);
 }
@@ -1538,12 +1542,16 @@ dd {
   :root {
     --underline: #737376;
   }
+  .logo:is(.block, .rivian, .allium, .janestreet, .appliedintuition, .cummins, .zendesk) img,
   .logo.apple img,
   .logo.anthropic img,
   .logo.uber img,
   .logo.openai img,
   .logo.palantir img {
     filter: invert(1);
+  }
+  .logo:is(.gic, .citadel) img {
+    filter: brightness(3.5);
   }
   .logo.paypal img,
   .logo.linkedin img,
@@ -1593,6 +1601,13 @@ dd {
   }
   .tabs button {
     font-size: 1.04rem;
+  }
+  .companies.table .entry {
+    padding-block: 13px;
+    row-gap: 4px;
+  }
+  .companies .entry .job {
+    display: none;
   }
   .table .entry .job {
     padding-left: 40px;
@@ -1808,7 +1823,9 @@ footer.wrap {
 }
 .app-footer p { margin: 0; }
 .app-footer a { color: var(--sub); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.app-footer a:hover { color: var(--accent); text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .app-footer a:hover { color: var(--accent); text-decoration-color: currentColor; }
+}
 @media (max-width: 740px) {
   footer.wrap { flex-direction: column-reverse; gap: 8px; text-align: center; }
 }
@@ -1816,8 +1833,10 @@ footer.wrap button {
   color: var(--muted);
   font-weight: 450;
 }
-footer.wrap button:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  footer.wrap button:hover {
+    color: var(--accent);
+  }
 }
 dialog.about {
   inset: 0;
@@ -1966,15 +1985,13 @@ dialog.about {
   visibility: visible;
   stroke-width: 2.25;
 }
-.picker [role="menuitemradio"]:hover,
-.picker [role="menuitemradio"][data-highlighted],
-.suggest button:hover {
+.picker [role="menuitemradio"]:focus-visible {
   background: #f3f3f4;
   outline: none;
   color: var(--ink);
 }
 .suggest button[aria-selected="true"],
-.picker [role="menuitemradio"][aria-checked="true"]:is(:hover, :focus-visible, [data-highlighted]) {
+.picker [role="menuitemradio"][aria-checked="true"]:focus-visible {
   color: var(--selection);
   background: var(--soft);
 }
@@ -1984,9 +2001,7 @@ dialog.about {
     box-shadow: 0 12px 36px #0006;
     border-color: #414144;
   }
-  .picker [role="menuitemradio"]:hover,
-  .picker [role="menuitemradio"][data-highlighted],
-  .suggest button:hover:not([aria-selected="true"]) {
+  .picker [role="menuitemradio"]:focus-visible {
     background: #353538;
   }
 }
@@ -2041,6 +2056,43 @@ dialog.about {
 .profile .recent b { white-space: nowrap; }
 .profile .related { display: flex; flex-direction: column; align-items: start; gap: 10px; }
 .profile .related a { display: block; overflow-wrap: anywhere; }
-.profile a:not(.primary):hover, .buttons .link:hover { color: var(--accent); text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .profile a:not(.primary):hover, .buttons .link:hover { color: var(--accent); text-decoration: underline; }
+}
 .buttons .link { padding: 10px; }
 .buttons { flex-wrap: wrap; }
+
+/* Touch browsers can keep :hover active long after a gesture ends. */
+@media (hover: hover) and (pointer: fine) {
+  .controls .select:hover,
+  .controls .export:hover {
+    color: var(--accent);
+  }
+  #pages button:hover {
+    background: var(--soft);
+  }
+  .searchAction:hover,
+  .searchAction:hover svg {
+    color: var(--ink);
+  }
+  .suggest button:hover:not([aria-selected="true"]),
+  .picker [role="menuitemradio"]:hover:not([aria-checked="true"]) {
+    background: #f3f3f4;
+    color: var(--ink);
+  }
+  .picker [role="menuitemradio"][aria-checked="true"]:hover {
+    background: var(--soft);
+    color: var(--selection);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-color-scheme: dark) {
+  .suggest button:hover:not([aria-selected="true"]),
+  .picker [role="menuitemradio"]:hover:not([aria-checked="true"]) {
+    background: #353538;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .searchAction:hover svg {
+    transform: translateX(3px);
+  }
+}

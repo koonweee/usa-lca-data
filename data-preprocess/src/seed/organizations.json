@@ -341,5 +341,859 @@
     "aliases": [
       "uber technologies, inc."
     ]
+  },
+  {
+    "slug": "bcg",
+    "displayName": "Boston Consulting Group",
+    "domain": "bcg.com",
+    "logoKey": "bcg",
+    "careersUrl": null,
+    "sourceUrl": "https://bcg.com/",
+    "aliases": [
+      "boston consulting group, inc."
+    ]
+  },
+  {
+    "slug": "deloitte",
+    "displayName": "Deloitte",
+    "domain": "deloitte.com",
+    "logoKey": "deloitte",
+    "careersUrl": null,
+    "sourceUrl": "https://deloitte.com/",
+    "aliases": [
+      "deloitte & touche llp",
+      "deloitte consulting llp",
+      "deloitte tax llp"
+    ]
+  },
+  {
+    "slug": "workato",
+    "displayName": "Workato",
+    "domain": "workato.com",
+    "logoKey": "workato",
+    "careersUrl": null,
+    "sourceUrl": "https://workato.com/",
+    "aliases": [
+      "workato inc."
+    ]
+  },
+  {
+    "slug": "pwc",
+    "displayName": "PwC",
+    "domain": "pwc.com",
+    "logoKey": "pwc",
+    "careersUrl": null,
+    "sourceUrl": "https://pwc.com/",
+    "aliases": [
+      "pricewaterhousecoopers llp",
+      "pricewaterhousecoopers advisory services llc",
+      "pwc us business advisory llp",
+      "pwc us consulting llp",
+      "pwc us tax llp"
+    ]
+  },
+  {
+    "slug": "mckinsey",
+    "displayName": "McKinsey & Company",
+    "domain": "mckinsey.com",
+    "logoKey": "mckinsey",
+    "careersUrl": null,
+    "sourceUrl": "https://mckinsey.com/",
+    "aliases": [
+      "mckinsey & company, inc. united states"
+    ]
+  },
+  {
+    "slug": "temasek",
+    "displayName": "Temasek",
+    "domain": "temasek.com.sg",
+    "logoKey": "temasek",
+    "careersUrl": null,
+    "sourceUrl": "https://temasek.com.sg/",
+    "aliases": [
+      "temasek international (usa) llc"
+    ]
+  },
+  {
+    "slug": "siaec",
+    "displayName": "SIA Engineering",
+    "domain": "siaec.com.sg",
+    "logoKey": "siaec",
+    "careersUrl": null,
+    "sourceUrl": "https://siaec.com.sg/",
+    "aliases": [
+      "sia engineering (usa) inc.",
+      "sia enginering (usa) inc"
+    ]
+  },
+  {
+    "slug": "seatrium",
+    "displayName": "Seatrium",
+    "domain": "seatrium.com",
+    "logoKey": "seatrium",
+    "careersUrl": null,
+    "sourceUrl": "https://seatrium.com/",
+    "aliases": [
+      "seatrium letourneau usa, inc.",
+      "seatrium amfels, inc."
+    ]
+  },
+  {
+    "slug": "samsung",
+    "displayName": "Samsung",
+    "domain": "samsung.com",
+    "logoKey": "samsung",
+    "careersUrl": null,
+    "sourceUrl": "https://samsung.com/",
+    "aliases": [
+      "samsung austin semiconductor, llc",
+      "samsung electronics america, inc.",
+      "samsung semiconductor, inc."
+    ]
+  },
+  {
+    "slug": "gic",
+    "displayName": "GIC",
+    "domain": "gic.com.sg",
+    "logoKey": "gic",
+    "careersUrl": null,
+    "sourceUrl": "https://gic.com.sg/",
+    "aliases": [
+      "gic special investments pte ltd",
+      "gic real estate inc.",
+      "gic us investment inc.",
+      "gic private limited u.s. branch",
+      "gic private limited-- us branch",
+      "gic private limited – us branch",
+      "gic (new york) inc.",
+      "gic asset management pte. ltd."
+    ]
+  },
+  {
+    "slug": "abnormal",
+    "displayName": "Abnormal AI",
+    "domain": "abnormal.ai",
+    "logoKey": "abnormal",
+    "careersUrl": null,
+    "sourceUrl": "https://abnormal.ai/",
+    "aliases": [
+      "abnormal security corporation",
+      "abnormal ai, inc."
+    ]
+  },
+  {
+    "slug": "keppel",
+    "displayName": "Keppel",
+    "domain": "keppel.com",
+    "logoKey": "keppel",
+    "careersUrl": null,
+    "sourceUrl": "https://keppel.com/",
+    "aliases": [
+      "keppel amfels, inc.",
+      "keppel amfels, llc",
+      "keppel usa, inc.",
+      "keppel capital us holding inc.",
+      "keppel us management llc"
+    ]
+  },
+  {
+    "slug": "bridgewater",
+    "displayName": "Bridgewater Associates",
+    "domain": "bridgewater.com",
+    "logoKey": "bridgewater",
+    "careersUrl": null,
+    "sourceUrl": "https://bridgewater.com/",
+    "aliases": [
+      "bridgewater associates, lp"
+    ]
+  },
+  {
+    "slug": "bain",
+    "displayName": "Bain & Company",
+    "domain": "bain.com",
+    "logoKey": "bain",
+    "careersUrl": null,
+    "sourceUrl": "https://bain.com/",
+    "aliases": [
+      "bain & company, inc."
+    ]
+  },
+  {
+    "slug": "janestreet",
+    "displayName": "Jane Street",
+    "domain": "janestreet.com",
+    "logoKey": "janestreet",
+    "careersUrl": null,
+    "sourceUrl": "https://janestreet.com/",
+    "aliases": [
+      "jane street group, llc"
+    ]
+  },
+  {
+    "slug": "lucence",
+    "displayName": "Lucence",
+    "domain": "lucence.com",
+    "logoKey": "lucence",
+    "careersUrl": null,
+    "sourceUrl": "https://lucence.com/",
+    "aliases": [
+      "lucence health inc."
+    ]
+  },
+  {
+    "slug": "roblox",
+    "displayName": "Roblox",
+    "domain": "roblox.com",
+    "logoKey": "roblox",
+    "careersUrl": null,
+    "sourceUrl": "https://roblox.com/",
+    "aliases": [
+      "roblox corporation"
+    ]
+  },
+  {
+    "slug": "bloomberg",
+    "displayName": "Bloomberg",
+    "domain": "bloomberg.com",
+    "logoKey": "bloomberg",
+    "careersUrl": null,
+    "sourceUrl": "https://bloomberg.com/",
+    "aliases": [
+      "bloomberg l.p."
+    ]
+  },
+  {
+    "slug": "cognizant",
+    "displayName": "Cognizant",
+    "domain": "cognizant.com",
+    "logoKey": "cognizant",
+    "careersUrl": null,
+    "sourceUrl": "https://cognizant.com/",
+    "aliases": [
+      "cognizant technology solutions us corp"
+    ]
+  },
+  {
+    "slug": "ironcladapp",
+    "displayName": "Ironclad",
+    "domain": "ironcladapp.com",
+    "logoKey": "ironcladapp",
+    "careersUrl": null,
+    "sourceUrl": "https://ironcladapp.com/",
+    "aliases": [
+      "ironclad, inc."
+    ]
+  },
+  {
+    "slug": "rivian",
+    "displayName": "Rivian",
+    "domain": "rivian.com",
+    "logoKey": "rivian",
+    "careersUrl": null,
+    "sourceUrl": "https://rivian.com/",
+    "aliases": [
+      "rivian automotive, llc"
+    ]
+  },
+  {
+    "slug": "zendesk",
+    "displayName": "Zendesk",
+    "domain": "zendesk.com",
+    "logoKey": "zendesk",
+    "careersUrl": null,
+    "sourceUrl": "https://zendesk.com/",
+    "aliases": [
+      "zendesk, inc."
+    ]
+  },
+  {
+    "slug": "bankofamerica",
+    "displayName": "Bank of America",
+    "domain": "bankofamerica.com",
+    "logoKey": "bankofamerica",
+    "careersUrl": null,
+    "sourceUrl": "https://bankofamerica.com/",
+    "aliases": [
+      "bank of america, n.a.",
+      "bofa securities, inc."
+    ]
+  },
+  {
+    "slug": "block",
+    "displayName": "Block",
+    "domain": "block.xyz",
+    "logoKey": "block",
+    "careersUrl": null,
+    "sourceUrl": "https://block.xyz/",
+    "aliases": [
+      "block, inc."
+    ]
+  },
+  {
+    "slug": "robinhood",
+    "displayName": "Robinhood",
+    "domain": "robinhood.com",
+    "logoKey": "robinhood",
+    "careersUrl": null,
+    "sourceUrl": "https://robinhood.com/",
+    "aliases": [
+      "robinhood markets, inc."
+    ]
+  },
+  {
+    "slug": "hubspot",
+    "displayName": "HubSpot",
+    "domain": "hubspot.com",
+    "logoKey": "hubspot",
+    "careersUrl": null,
+    "sourceUrl": "https://hubspot.com/",
+    "aliases": [
+      "hubspot, inc."
+    ]
+  },
+  {
+    "slug": "lw",
+    "displayName": "Latham & Watkins",
+    "domain": "lw.com",
+    "logoKey": "lw",
+    "careersUrl": null,
+    "sourceUrl": "https://lw.com/",
+    "aliases": [
+      "latham & watkins llp"
+    ]
+  },
+  {
+    "slug": "nb",
+    "displayName": "Neuberger Berman",
+    "domain": "nb.com",
+    "logoKey": "nb",
+    "careersUrl": null,
+    "sourceUrl": "https://nb.com/",
+    "aliases": [
+      "neuberger berman group llc"
+    ]
+  },
+  {
+    "slug": "unit21",
+    "displayName": "Unit21",
+    "domain": "unit21.ai",
+    "logoKey": "unit21",
+    "careersUrl": null,
+    "sourceUrl": "https://unit21.ai/",
+    "aliases": [
+      "unit21, inc."
+    ]
+  },
+  {
+    "slug": "ibm",
+    "displayName": "IBM",
+    "domain": "ibm.com",
+    "logoKey": "ibm",
+    "careersUrl": null,
+    "sourceUrl": "https://ibm.com/",
+    "aliases": [
+      "ibm corporation"
+    ]
+  },
+  {
+    "slug": "asana",
+    "displayName": "Asana",
+    "domain": "asana.com",
+    "logoKey": "asana",
+    "careersUrl": null,
+    "sourceUrl": "https://asana.com/",
+    "aliases": [
+      "asana, inc."
+    ]
+  },
+  {
+    "slug": "mphasis",
+    "displayName": "Mphasis",
+    "domain": "mphasis.com",
+    "logoKey": "mphasis",
+    "careersUrl": null,
+    "sourceUrl": "https://mphasis.com/",
+    "aliases": [
+      "mphasis corporation"
+    ]
+  },
+  {
+    "slug": "morganstanley",
+    "displayName": "Morgan Stanley",
+    "domain": "morganstanley.com",
+    "logoKey": "morganstanley",
+    "careersUrl": null,
+    "sourceUrl": "https://morganstanley.com/",
+    "aliases": [
+      "morgan stanley & co., llc",
+      "morgan stanley investment management inc.",
+      "morgan stanley services group inc.",
+      "morgan stanley smith barney llc"
+    ]
+  },
+  {
+    "slug": "knoetic",
+    "displayName": "Knoetic",
+    "domain": "knoetic.com",
+    "logoKey": "knoetic",
+    "careersUrl": null,
+    "sourceUrl": "https://knoetic.com/",
+    "aliases": [
+      "knoetic inc."
+    ]
+  },
+  {
+    "slug": "citi",
+    "displayName": "Citi",
+    "domain": "citi.com",
+    "logoKey": "citi",
+    "careersUrl": null,
+    "sourceUrl": "https://citi.com/",
+    "aliases": [
+      "citibank, n.a.",
+      "citigroup global markets inc.",
+      "citigroup technology, inc."
+    ]
+  },
+  {
+    "slug": "coinbase",
+    "displayName": "Coinbase",
+    "domain": "coinbase.com",
+    "logoKey": "coinbase",
+    "careersUrl": null,
+    "sourceUrl": "https://coinbase.com/",
+    "aliases": [
+      "coinbase, inc."
+    ]
+  },
+  {
+    "slug": "allium",
+    "displayName": "Allium",
+    "domain": "allium.so",
+    "logoKey": "allium",
+    "careersUrl": null,
+    "sourceUrl": "https://allium.so/",
+    "aliases": [
+      "allium labs, inc."
+    ]
+  },
+  {
+    "slug": "aurora",
+    "displayName": "Aurora",
+    "domain": "aurora.tech",
+    "logoKey": "aurora",
+    "careersUrl": null,
+    "sourceUrl": "https://aurora.tech/",
+    "aliases": [
+      "aurora innovation, inc."
+    ]
+  },
+  {
+    "slug": "tbwa",
+    "displayName": "TBWA",
+    "domain": "tbwa.com",
+    "logoKey": "tbwa",
+    "careersUrl": null,
+    "sourceUrl": "https://tbwa.com/",
+    "aliases": [
+      "tbwa worldwide inc."
+    ]
+  },
+  {
+    "slug": "paulweiss",
+    "displayName": "Paul, Weiss",
+    "domain": "paulweiss.com",
+    "logoKey": "paulweiss",
+    "careersUrl": null,
+    "sourceUrl": "https://paulweiss.com/",
+    "aliases": [
+      "paul, weiss, rifkind, wharton & garrison, llp"
+    ]
+  },
+  {
+    "slug": "qualcomm",
+    "displayName": "Qualcomm",
+    "domain": "qualcomm.com",
+    "logoKey": "qualcomm",
+    "careersUrl": null,
+    "sourceUrl": "https://qualcomm.com/",
+    "aliases": [
+      "qualcomm technologies, inc.",
+      "qualcomm incorporated",
+      "qualcomm atheros, inc."
+    ]
+  },
+  {
+    "slug": "wealthfront",
+    "displayName": "Wealthfront",
+    "domain": "wealthfront.com",
+    "logoKey": "wealthfront",
+    "careersUrl": null,
+    "sourceUrl": "https://wealthfront.com/",
+    "aliases": [
+      "wealthfront corporation"
+    ]
+  },
+  {
+    "slug": "kpmg",
+    "displayName": "KPMG",
+    "domain": "kpmg.com",
+    "logoKey": "kpmg",
+    "careersUrl": null,
+    "sourceUrl": "https://kpmg.com/",
+    "aliases": [
+      "kpmg llp"
+    ]
+  },
+  {
+    "slug": "lennox",
+    "displayName": "Lennox",
+    "domain": "lennox.com",
+    "logoKey": "lennox",
+    "careersUrl": null,
+    "sourceUrl": "https://lennox.com/",
+    "aliases": [
+      "lennox international inc."
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "displayName": "Cloudflare",
+    "domain": "cloudflare.com",
+    "logoKey": "cloudflare",
+    "careersUrl": null,
+    "sourceUrl": "https://cloudflare.com/",
+    "aliases": [
+      "cloudflare, inc."
+    ]
+  },
+  {
+    "slug": "charlesbank",
+    "displayName": "Charlesbank Capital Partners",
+    "domain": "charlesbank.com",
+    "logoKey": "charlesbank",
+    "careersUrl": null,
+    "sourceUrl": "https://charlesbank.com/",
+    "aliases": [
+      "charlesbank capital partners, llc"
+    ]
+  },
+  {
+    "slug": "snap",
+    "displayName": "Snap",
+    "domain": "snap.com",
+    "logoKey": "snap",
+    "careersUrl": null,
+    "sourceUrl": "https://snap.com/",
+    "aliases": [
+      "snap inc."
+    ]
+  },
+  {
+    "slug": "pewresearch",
+    "displayName": "Pew Research Center",
+    "domain": "pewresearch.org",
+    "logoKey": "pewresearch",
+    "careersUrl": null,
+    "sourceUrl": "https://pewresearch.org/",
+    "aliases": [
+      "pew research center"
+    ]
+  },
+  {
+    "slug": "davispolk",
+    "displayName": "Davis Polk",
+    "domain": "davispolk.com",
+    "logoKey": "davispolk",
+    "careersUrl": null,
+    "sourceUrl": "https://davispolk.com/",
+    "aliases": [
+      "davis polk & wardwell llp"
+    ]
+  },
+  {
+    "slug": "citadel",
+    "displayName": "Citadel",
+    "domain": "citadel.com",
+    "logoKey": "citadel",
+    "careersUrl": null,
+    "sourceUrl": "https://citadel.com/",
+    "aliases": [
+      "citadel enterprise americas services llc",
+      "citadel americas services llc",
+      "citadel americas llc",
+      "citadel enterprise americas llc"
+    ]
+  },
+  {
+    "slug": "blackstone",
+    "displayName": "Blackstone",
+    "domain": "blackstone.com",
+    "logoKey": "blackstone",
+    "careersUrl": null,
+    "sourceUrl": "https://blackstone.com/",
+    "aliases": [
+      "blackstone, inc.",
+      "the blackstone group"
+    ]
+  },
+  {
+    "slug": "appliedintuition",
+    "displayName": "Applied Intuition",
+    "domain": "appliedintuition.com",
+    "logoKey": "appliedintuition",
+    "careersUrl": null,
+    "sourceUrl": "https://appliedintuition.com/",
+    "aliases": [
+      "applied intuition, inc."
+    ]
+  },
+  {
+    "slug": "paloaltonetworks",
+    "displayName": "Palo Alto Networks",
+    "domain": "paloaltonetworks.com",
+    "logoKey": "paloaltonetworks",
+    "careersUrl": null,
+    "sourceUrl": "https://paloaltonetworks.com/",
+    "aliases": [
+      "palo alto networks, inc."
+    ]
+  },
+  {
+    "slug": "cummins",
+    "displayName": "Cummins",
+    "domain": "cummins.com",
+    "logoKey": "cummins",
+    "careersUrl": null,
+    "sourceUrl": "https://cummins.com/",
+    "aliases": [
+      "cummins inc."
+    ]
+  },
+  {
+    "slug": "boeing",
+    "displayName": "Boeing",
+    "domain": "boeing.com",
+    "logoKey": "boeing",
+    "careersUrl": null,
+    "sourceUrl": "https://boeing.com/",
+    "aliases": [
+      "the boeing company"
+    ]
+  },
+  {
+    "slug": "waymo",
+    "displayName": "Waymo",
+    "domain": "waymo.com",
+    "logoKey": "waymo",
+    "careersUrl": null,
+    "sourceUrl": "https://waymo.com/",
+    "aliases": [
+      "waymo llc"
+    ]
+  },
+  {
+    "slug": "indeed",
+    "displayName": "Indeed",
+    "domain": "indeed.com",
+    "logoKey": "indeed",
+    "careersUrl": null,
+    "sourceUrl": "https://indeed.com/",
+    "aliases": [
+      "indeed, inc."
+    ]
+  },
+  {
+    "slug": "asml",
+    "displayName": "ASML",
+    "domain": "asml.com",
+    "logoKey": "asml",
+    "careersUrl": null,
+    "sourceUrl": "https://asml.com/",
+    "aliases": [
+      "asml us, llc",
+      "asml us, lp"
+    ]
+  },
+  {
+    "slug": "pinterest",
+    "displayName": "Pinterest",
+    "domain": "pinterest.com",
+    "logoKey": "pinterest",
+    "careersUrl": null,
+    "sourceUrl": "https://pinterest.com/",
+    "aliases": [
+      "pinterest, inc."
+    ]
+  },
+  {
+    "slug": "workday",
+    "displayName": "Workday",
+    "domain": "workday.com",
+    "logoKey": "workday",
+    "careersUrl": null,
+    "sourceUrl": "https://workday.com/",
+    "aliases": [
+      "workday, inc."
+    ]
+  },
+  {
+    "slug": "capitalone",
+    "displayName": "Capital One",
+    "domain": "capitalone.com",
+    "logoKey": "capitalone",
+    "careersUrl": null,
+    "sourceUrl": "https://capitalone.com/",
+    "aliases": [
+      "capital one services, llc",
+      "capital one, national association"
+    ]
+  },
+  {
+    "slug": "blackrock",
+    "displayName": "BlackRock",
+    "domain": "blackrock.com",
+    "logoKey": "blackrock",
+    "careersUrl": null,
+    "sourceUrl": "https://blackrock.com/",
+    "aliases": [
+      "blackrock investment management, llc",
+      "blackrock financial management, inc."
+    ]
+  },
+  {
+    "slug": "stengg",
+    "displayName": "ST Engineering",
+    "domain": "stengg.com",
+    "logoKey": "stengg",
+    "careersUrl": null,
+    "sourceUrl": "https://stengg.com/",
+    "aliases": [
+      "st engineering idirect, inc.",
+      "st engineering north america, inc.",
+      "st engineering aethlon inc."
+    ]
+  },
+  {
+    "slug": "accenture",
+    "displayName": "Accenture",
+    "domain": "accenture.com",
+    "logoKey": "accenture",
+    "careersUrl": null,
+    "sourceUrl": "https://accenture.com/",
+    "aliases": [
+      "accenture llp"
+    ]
+  },
+  {
+    "slug": "dropbox",
+    "displayName": "Dropbox",
+    "domain": "dropbox.com",
+    "logoKey": "dropbox",
+    "careersUrl": null,
+    "sourceUrl": "https://dropbox.com/",
+    "aliases": [
+      "dropbox, inc."
+    ]
+  },
+  {
+    "slug": "ebay",
+    "displayName": "eBay",
+    "domain": "ebay.com",
+    "logoKey": "ebay",
+    "careersUrl": null,
+    "sourceUrl": "https://ebay.com/",
+    "aliases": [
+      "ebay inc."
+    ]
+  },
+  {
+    "slug": "expedia",
+    "displayName": "Expedia",
+    "domain": "expedia.com",
+    "logoKey": "expedia",
+    "careersUrl": null,
+    "sourceUrl": "https://expedia.com/",
+    "aliases": [
+      "expedia, inc."
+    ]
+  },
+  {
+    "slug": "figma",
+    "displayName": "Figma",
+    "domain": "figma.com",
+    "logoKey": "figma",
+    "careersUrl": null,
+    "sourceUrl": "https://figma.com/",
+    "aliases": [
+      "figma, inc."
+    ]
+  },
+  {
+    "slug": "intuit",
+    "displayName": "Intuit",
+    "domain": "intuit.com",
+    "logoKey": "intuit",
+    "careersUrl": null,
+    "sourceUrl": "https://intuit.com/",
+    "aliases": [
+      "intuit inc."
+    ]
+  },
+  {
+    "slug": "mastercard",
+    "displayName": "Mastercard",
+    "domain": "mastercard.com",
+    "logoKey": "mastercard",
+    "careersUrl": null,
+    "sourceUrl": "https://mastercard.com/",
+    "aliases": [
+      "mastercard international incorporated",
+      "mastercard technologies, llc"
+    ]
+  },
+  {
+    "slug": "oracle",
+    "displayName": "Oracle",
+    "domain": "oracle.com",
+    "logoKey": "oracle",
+    "careersUrl": null,
+    "sourceUrl": "https://oracle.com/",
+    "aliases": [
+      "oracle america, inc."
+    ]
+  },
+  {
+    "slug": "twilio",
+    "displayName": "Twilio",
+    "domain": "twilio.com",
+    "logoKey": "twilio",
+    "careersUrl": null,
+    "sourceUrl": "https://twilio.com/",
+    "aliases": [
+      "twilio, inc."
+    ]
+  },
+  {
+    "slug": "twitch",
+    "displayName": "Twitch",
+    "domain": "twitch.tv",
+    "logoKey": "twitch",
+    "careersUrl": null,
+    "sourceUrl": "https://twitch.tv/",
+    "aliases": [
+      "twitch interactive, inc."
+    ]
+  },
+  {
+    "slug": "visa",
+    "displayName": "Visa",
+    "domain": "visa.com",
+    "logoKey": "visa",
+    "careersUrl": null,
+    "sourceUrl": "https://visa.com/",
+    "aliases": [
+      "visa u.s.a. inc."
+    ]
   }
 ]

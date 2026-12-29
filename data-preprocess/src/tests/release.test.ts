@@ -3,7 +3,7 @@ import { disposition } from '../seed/release';
 import { DataTransformer } from '../transform';
 import { identify } from '../seed/backfill';
 import organizations from '../seed/organizations.json';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 describe('Singapore releases', () => {
@@ -86,13 +86,15 @@ describe('Singapore releases', () => {
     expect(() => identify('LCA_Disclosure_Data_FY2025_Q5.xlsx')).toThrow();
   });
   it('points all seed logos at bundled local files', () => {
+    const files = JSON.parse(readFileSync(resolve(__dirname,
+      '../../../react-client/src/features/explorer/rasterLogos.json'), 'utf8'));
     for (const org of organizations)
       expect(
         existsSync(
           resolve(
             __dirname,
             '../../../react-client/public/brands',
-            org.logoKey + '.svg',
+            files[org.logoKey] ?? org.logoKey + '.svg',
           ),
         ),
       ).toBe(true);

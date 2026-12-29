@@ -296,13 +296,16 @@ export default function Drawer({
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const dialog = ref.current!;
+    const keyboard = document.activeElement?.matches("a:focus-visible, button:focus-visible");
+    dialog.toggleAttribute("autofocus", !keyboard);
     dialog.showModal();
     return () => dialog.close();
   }, []);
   useLayoutEffect(() => {
     const dialog = ref.current!;
     dialog.scrollTop = 0;
-    dialog.querySelector("button")?.focus({ preventScroll: true });
+    if (dialog.hasAttribute("autofocus")) dialog.focus({ preventScroll: true });
+    else dialog.querySelector("button")?.focus({ preventScroll: true });
   }, [panel]);
   return (
     <dialog

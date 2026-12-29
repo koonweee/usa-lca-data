@@ -34,7 +34,11 @@
   color: var(--sub);
   letter-spacing: -0.015em;
 }
-.contents a:hover,
+@media (hover: hover) and (pointer: fine) {
+  .contents a:hover {
+    color: var(--accent);
+  }
+}
 .contents a[aria-current] {
   color: var(--accent);
 }
@@ -77,8 +81,10 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
-.guideCopy a:not(.primary):hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .guideCopy a:not(.primary):hover {
+    text-decoration-thickness: 2px;
+  }
 }
 .guideCopy blockquote {
   margin: 30px 0;

@@ -43,6 +43,7 @@ export default function Controls({
   change: Change;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
   const options = choices(years);
   const keys = Object.keys(options) as FilterKey[];
   const count = keys.filter((k) => filters[k]).length;
@@ -68,10 +69,23 @@ export default function Controls({
     if (key === "year") entries.reverse();
     if (reset) entries.unshift(["", reset]);
     return (
-      <Menu.Root key={key} modal={false}>
+      <Menu.Root
+        key={key}
+        modal={false}
+        open={menu === key}
+        onOpenChange={(next) => setMenu(next ? key : null)}
+      >
         <Menu.Trigger
           className={"select " + (sort ? "sort" : value ? "selected" : "")}
           data-filter={key}
+          // Wait for a completed tap so a swipe over a filter can scroll.
+          onPointerDown={(e) => {
+            if (e.pointerType === "touch") e.preventDefault();
+          }}
+          onPointerUp={(e) => {
+            if (e.pointerType === "touch" && e.isPrimary)
+              setMenu(menu === key ? null : key);
+          }}
           aria-label={label + (value ? ", " + (values[value] || value) : "")}
         >
           <span>{values[value] || label}</span>
