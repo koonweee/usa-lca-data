@@ -1,4 +1,10 @@
-import { PrismaClient, $Enums, SeedRun, SeedRunQuarter, SeededQuarter } from '../../graphql-server/node_modules/@prisma/client';
+import {
+  PrismaClient,
+  $Enums,
+  SeedRun,
+  SeedRunQuarter,
+  SeededQuarter,
+} from '../../graphql-server/node_modules/@prisma/client';
 import { Prisma } from '../../graphql-server/node_modules/@prisma/client';
 import { PrismaCreateInputs } from './types';
 
@@ -38,7 +44,7 @@ export interface SeedRunQuarterInput {
 }
 
 export class DataLoader {
-  private prisma: PrismaClient;
+  readonly prisma: PrismaClient;
 
   constructor() {
     this.prisma = new PrismaClient();
@@ -61,7 +67,9 @@ export class DataLoader {
 
   async addLCADisclosures(inputs: PrismaCreateInputs[]): Promise<AddLCADisclosuresResult> {
     /** Filter to only include H-1B1 */
-    const h1b1Only = inputs.filter((input) => input.lcaDisclosure.visaClass === $Enums.visaclass.H_1B1_Singapore);
+    const h1b1Only = inputs.filter(
+      (input) => input.lcaDisclosure.visaClass === $Enums.visaclass.H_1B1_Singapore,
+    );
     console.log(`Filtered from ${inputs.length} total records to ${h1b1Only.length} H-1B1 records`);
 
     if (h1b1Only.length === 0) {
@@ -74,93 +82,18 @@ export class DataLoader {
       };
     }
 
-    // Reuse the backfilled city spelling within its state, including across batches.
-    const cityKeys = new Map<string, { normalizedCity: string; state: string | null }>();
-    for (const { employer } of h1b1Only) {
-      const city = { normalizedCity: employer.normalizedCity, state: employer.state ?? null };
-      cityKeys.set(JSON.stringify([city.normalizedCity, city.state]), city);
-    }
-    const existingCities = await this.prisma.employer.findMany({
-      where: { OR: [...cityKeys.values()] },
-      select: { normalizedCity: true, state: true, city: true },
-      orderBy: { uuid: 'asc' },
-    });
-    const cityNames = new Map(existingCities.map(city => [JSON.stringify([city.normalizedCity, city.state]), city.city]));
-    for (const { employer } of h1b1Only) {
-      const key = JSON.stringify([employer.normalizedCity, employer.state ?? null]);
-      if (!cityNames.has(key)) cityNames.set(key, employer.city);
-      employer.city = cityNames.get(key)!;
-    }
-    const invalidPostalCodes = h1b1Only.filter(({ employer }) => !employer.postalCodeValid).length;
-    if (invalidPostalCodes) console.warn(`${invalidPostalCodes} employer postal codes have invalid/incomplete US ZIP formatting; original digits preserved`);
-
-    /** Aggregate employer and socJob creates, since LCADisclosure depends on them */
-    const employerCreates: Prisma.EmployerCreateInput[] = [];
-    const socJobCreates: Prisma.SOCJobCreateInput[] = [];
-    h1b1Only.forEach((entry) => {
-      employerCreates.push(entry.employer);
-      socJobCreates.push(entry.socJob);
-    });
-
-    const [createdEmployers, createdSocJobs] = await Promise.all([
-      this.prisma.employer.createMany({
-        data: employerCreates,
-        skipDuplicates: true,
-      }),
-      this.prisma.sOCJob.createMany({
-        data: socJobCreates,
-        skipDuplicates: true,
-      }),
-    ]);
-
-    console.log(`Employers: ${createdEmployers.count}/${employerCreates.length} created`);
-    console.log(`SOC Jobs: ${createdSocJobs.count}/${socJobCreates.length} created`);
-
-    // Resolve only the employers needed by this batch.
-    const uniqueEmployerValues = new Map<string, { normalizedName: string; postalCode: string }>();
-    h1b1Only.forEach((input) => {
-      const key = JSON.stringify([input.employer.normalizedName, input.employer.postalCode]);
-      if (!uniqueEmployerValues.has(key)) {
-        uniqueEmployerValues.set(key, {
-          normalizedName: input.employer.normalizedName,
-          postalCode: input.employer.postalCode,
-        });
-      }
-    });
-
-    const allEmployers = await this.prisma.employer.findMany({
-      where: {
-        OR: Array.from(uniqueEmployerValues.values()),
-      },
-      select: {
-        uuid: true,
-        normalizedName: true,
-        postalCode: true,
-      },
-    });
-    const employerUuidMap = new Map<string, string>();
-
-    allEmployers.forEach((employer) => employerUuidMap.set(JSON.stringify([employer.normalizedName, employer.postalCode]), employer.uuid));
-
-    const lcaDisclosuresWithForeignKeys: Prisma.LCADisclosureCreateManyInput[] = h1b1Only.map((input) => {
-      const employerUuid = employerUuidMap.get(JSON.stringify([input.employer.normalizedName, input.employer.postalCode]));
-      if (!employerUuid) {
-        throw new Error(`Could not find employer uuid for employer ${JSON.stringify(input.employer, null, 2)}`);
-      }
-
-      return {
-        ...input.lcaDisclosure,
-        employerUuid,
-        socCode: input.socJob.code,
-      };
-    });
-
+    const { createdEmployers, createdSocJobs, lcaDisclosuresWithForeignKeys } = await prepareCases(
+      this.prisma,
+      h1b1Only,
+    );
     const createdLCADisclosures = await this.prisma.lCADisclosure.createMany({
       data: lcaDisclosuresWithForeignKeys,
       skipDuplicates: true,
     });
 
-    console.log(`LCA Disclosures: ${createdLCADisclosures.count}/${lcaDisclosuresWithForeignKeys.length} created`);
+    console.log(
+      `LCA Disclosures: ${createdLCADisclosures.count}/${lcaDisclosuresWithForeignKeys.length} created`,
+    );
 
     return {
       totalInputCount: inputs.length,
@@ -184,7 +117,12 @@ export class DataLoader {
 
   async finalizeSeedRun(seedRunId: string, summary: SeedRunSummary): Promise<SeedRun> {
     const { discoveredCount, ingestedCount, skippedCount, failedCount, errorSummary } = summary;
-    const status = failedCount === 0 ? $Enums.SeedRunStatus.SUCCESS : (ingestedCount > 0 || skippedCount > 0 ? $Enums.SeedRunStatus.PARTIAL : $Enums.SeedRunStatus.FAILED);
+    const status =
+      failedCount === 0
+        ? $Enums.SeedRunStatus.SUCCESS
+        : ingestedCount > 0 || skippedCount > 0
+          ? $Enums.SeedRunStatus.PARTIAL
+          : $Enums.SeedRunStatus.FAILED;
 
     return this.prisma.seedRun.update({
       where: { id: seedRunId },
@@ -323,6 +261,8 @@ export class DataLoader {
         await tx.seedRun.deleteMany();
         await tx.seededQuarter.deleteMany();
         await tx.lCADisclosure.deleteMany();
+        await tx.caseObservation.deleteMany();
+        await tx.disclosureRelease.deleteMany();
         await tx.resumeSubmission.deleteMany();
         await tx.sOCJob.deleteMany();
         await tx.employer.deleteMany();
@@ -335,4 +275,98 @@ export class DataLoader {
       throw error;
     }
   }
+}
+
+export async function prepareCases(tx: Prisma.TransactionClient, h1b1Only: PrismaCreateInputs[]) {
+  // Reuse the backfilled city spelling within its state, including across batches.
+  const cityKeys = new Map<string, { normalizedCity: string; state: string | null }>();
+  for (const { employer } of h1b1Only) {
+    const city = { normalizedCity: employer.normalizedCity, state: employer.state ?? null };
+    cityKeys.set(JSON.stringify([city.normalizedCity, city.state]), city);
+  }
+  const existingCities = await tx.employer.findMany({
+    where: { OR: [...cityKeys.values()] },
+    select: { normalizedCity: true, state: true, city: true },
+    orderBy: { uuid: 'asc' },
+  });
+  const cityNames = new Map(
+    existingCities.map((city) => [JSON.stringify([city.normalizedCity, city.state]), city.city]),
+  );
+  for (const { employer } of h1b1Only) {
+    const key = JSON.stringify([employer.normalizedCity, employer.state ?? null]);
+    if (!cityNames.has(key)) cityNames.set(key, employer.city);
+    employer.city = cityNames.get(key)!;
+  }
+  const invalidPostalCodes = h1b1Only.filter(({ employer }) => !employer.postalCodeValid).length;
+  if (invalidPostalCodes)
+    console.warn(
+      `${invalidPostalCodes} employer postal codes have invalid/incomplete US ZIP formatting; original digits preserved`,
+    );
+
+  /** Aggregate employer and socJob creates, since LCADisclosure depends on them */
+  const employerCreates: Prisma.EmployerCreateInput[] = [];
+  const socJobCreates: Prisma.SOCJobCreateInput[] = [];
+  h1b1Only.forEach((entry) => {
+    employerCreates.push(entry.employer);
+    socJobCreates.push(entry.socJob);
+  });
+
+  const [createdEmployers, createdSocJobs] = await Promise.all([
+    tx.employer.createMany({
+      data: employerCreates,
+      skipDuplicates: true,
+    }),
+    tx.sOCJob.createMany({
+      data: socJobCreates,
+      skipDuplicates: true,
+    }),
+  ]);
+
+  console.log(`Employers: ${createdEmployers.count}/${employerCreates.length} created`);
+  console.log(`SOC Jobs: ${createdSocJobs.count}/${socJobCreates.length} created`);
+
+  // Resolve only the employers needed by this batch.
+  const uniqueEmployerValues = new Map<string, { normalizedName: string; postalCode: string }>();
+  h1b1Only.forEach((input) => {
+    const key = JSON.stringify([input.employer.normalizedName, input.employer.postalCode]);
+    if (!uniqueEmployerValues.has(key)) {
+      uniqueEmployerValues.set(key, {
+        normalizedName: input.employer.normalizedName,
+        postalCode: input.employer.postalCode,
+      });
+    }
+  });
+
+  const allEmployers = await tx.employer.findMany({
+    where: {
+      OR: Array.from(uniqueEmployerValues.values()),
+    },
+    select: {
+      uuid: true,
+      normalizedName: true,
+      postalCode: true,
+    },
+  });
+  const employerUuidMap = new Map<string, string>();
+
+  allEmployers.forEach((employer) =>
+    employerUuidMap.set(JSON.stringify([employer.normalizedName, employer.postalCode]), employer.uuid),
+  );
+
+  const lcaDisclosuresWithForeignKeys: Prisma.LCADisclosureCreateManyInput[] = h1b1Only.map((input) => {
+    const employerUuid = employerUuidMap.get(
+      JSON.stringify([input.employer.normalizedName, input.employer.postalCode]),
+    );
+    if (!employerUuid) {
+      throw new Error(`Could not find employer uuid for employer ${JSON.stringify(input.employer, null, 2)}`);
+    }
+
+    return {
+      ...input.lcaDisclosure,
+      employerUuid,
+      socCode: input.socJob.code,
+    };
+  });
+
+  return { createdEmployers, createdSocJobs, lcaDisclosuresWithForeignKeys };
 }

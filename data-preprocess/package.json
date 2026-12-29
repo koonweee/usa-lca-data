@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc",
     "pipeline": "tsx src/pipeline.ts",
+    "seed:backfill": "tsx src/seed/backfill.ts",
     "seed:run": "tsx src/seed/runner.ts run",
     "seed:status": "tsx src/seed/runner.ts status",
     "seed:list-available": "tsx src/seed/runner.ts list-available",

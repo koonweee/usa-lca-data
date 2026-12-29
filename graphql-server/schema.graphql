@@ -46,9 +46,9 @@ type LCADisclosure {
   beginDate: DateTime!
   caseNumber: ID!
   caseStatus: casestatus!
-  decisionDate: DateTime!
+  decisionDate: DateTime
   employer: Employer!
-  fullTimePosition: Boolean!
+  fullTimePosition: Boolean
   jobTitle: String
   normalizedWorksiteCity: String
   prevailingWageRateOfPay: BigInt

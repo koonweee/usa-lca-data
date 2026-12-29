@@ -60,6 +60,7 @@ describe.skipIf(!testUrl)('employer migration and ingestion (PostgreSQL)', () =>
     await db.$executeRaw`INSERT INTO "SeededQuarter" ("fiscalYear", quarter, "sourceUrl", "lastSeededAt", "lastRunId", status) VALUES (2026, 1, 'https://example.test/data', CURRENT_TIMESTAMP, 'existing-run', 'INGESTED')`;
     executeFile('graphql-server/prisma/migrations/20260928000000_normalize_employers/migration.sql');
     executeFile('graphql-server/prisma/migrations/20260928010000_normalize_disclosure_fields/migration.sql');
+    executeFile('graphql-server/prisma/migrations/20261229000000_singapore_releases/migration.sql');
     loader = new DataLoader();
     await loader.connect();
   }, 60000);

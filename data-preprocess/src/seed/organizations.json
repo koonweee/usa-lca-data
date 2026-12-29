@@ -1,0 +1,345 @@
+[
+  {
+    "slug": "adobe",
+    "displayName": "Adobe",
+    "domain": "adobe.com",
+    "logoKey": "adobe",
+    "careersUrl": null,
+    "sourceUrl": "https://adobe.com/",
+    "aliases": [
+      "adobe inc."
+    ]
+  },
+  {
+    "slug": "airbnb",
+    "displayName": "Airbnb",
+    "domain": "airbnb.com",
+    "logoKey": "airbnb",
+    "careersUrl": null,
+    "sourceUrl": "https://airbnb.com/",
+    "aliases": [
+      "airbnb, inc."
+    ]
+  },
+  {
+    "slug": "amazon",
+    "displayName": "Amazon",
+    "domain": "amazon.com",
+    "logoKey": "amazon",
+    "careersUrl": "https://www.amazon.jobs/en/",
+    "sourceUrl": "https://www.amazon.jobs/en/",
+    "aliases": [
+      "amazon registry services inc.",
+      "amazon advertising llc",
+      "amazon data services, inc.",
+      "amazon development center u.s., inc.",
+      "amazon web services, inc.",
+      "amazon.com services llc",
+      "amazon.com services, inc."
+    ]
+  },
+  {
+    "slug": "anthropic",
+    "displayName": "Anthropic",
+    "domain": "anthropic.com",
+    "logoKey": "anthropic",
+    "careersUrl": "https://www.anthropic.com/careers/jobs",
+    "sourceUrl": "https://www.anthropic.com/careers/jobs",
+    "aliases": [
+      "anthropic, pbc"
+    ]
+  },
+  {
+    "slug": "apple",
+    "displayName": "Apple",
+    "domain": "apple.com",
+    "logoKey": "apple",
+    "careersUrl": "https://jobs.apple.com/en-us/search",
+    "sourceUrl": "https://jobs.apple.com/en-us/search",
+    "aliases": [
+      "apple inc."
+    ]
+  },
+  {
+    "slug": "bytedance",
+    "displayName": "ByteDance",
+    "domain": "bytedance.com",
+    "logoKey": "bytedance",
+    "careersUrl": null,
+    "sourceUrl": "https://bytedance.com/",
+    "aliases": [
+      "bytedance inc."
+    ]
+  },
+  {
+    "slug": "chase",
+    "displayName": "JPMorgan Chase",
+    "domain": "jpmorganchase.com",
+    "logoKey": "chase",
+    "careersUrl": null,
+    "sourceUrl": "https://jpmorganchase.com/",
+    "aliases": [
+      "jpmorgan chase & co."
+    ]
+  },
+  {
+    "slug": "cisco",
+    "displayName": "Cisco",
+    "domain": "cisco.com",
+    "logoKey": "cisco",
+    "careersUrl": null,
+    "sourceUrl": "https://cisco.com/",
+    "aliases": [
+      "cisco systems, inc."
+    ]
+  },
+  {
+    "slug": "databricks",
+    "displayName": "Databricks",
+    "domain": "databricks.com",
+    "logoKey": "databricks",
+    "careersUrl": null,
+    "sourceUrl": "https://databricks.com/",
+    "aliases": [
+      "databricks, inc."
+    ]
+  },
+  {
+    "slug": "doordash",
+    "displayName": "DoorDash",
+    "domain": "doordash.com",
+    "logoKey": "doordash",
+    "careersUrl": null,
+    "sourceUrl": "https://doordash.com/",
+    "aliases": [
+      "doordash, inc."
+    ]
+  },
+  {
+    "slug": "ey",
+    "displayName": "EY",
+    "domain": "ey.com",
+    "logoKey": "ey",
+    "careersUrl": "https://careers.ey.com/",
+    "sourceUrl": "https://careers.ey.com/",
+    "aliases": [
+      "ernst & young u.s. llp"
+    ]
+  },
+  {
+    "slug": "facebook",
+    "displayName": "Facebook",
+    "domain": "facebook.com",
+    "logoKey": "facebook",
+    "careersUrl": null,
+    "sourceUrl": "https://facebook.com/",
+    "aliases": [
+      "facebook, inc."
+    ]
+  },
+  {
+    "slug": "goldmansachs",
+    "displayName": "Goldman Sachs",
+    "domain": "goldmansachs.com",
+    "logoKey": "goldmansachs",
+    "careersUrl": null,
+    "sourceUrl": "https://goldmansachs.com/",
+    "aliases": [
+      "goldman sachs bank usa",
+      "goldman sachs services llc",
+      "goldman sachs & co. llc"
+    ]
+  },
+  {
+    "slug": "google",
+    "displayName": "Google",
+    "domain": "google.com",
+    "logoKey": "google",
+    "careersUrl": "https://www.google.com/about/careers/applications/jobs/results/",
+    "sourceUrl": "https://www.google.com/about/careers/applications/jobs/results/",
+    "aliases": [
+      "google llc"
+    ]
+  },
+  {
+    "slug": "intel",
+    "displayName": "Intel",
+    "domain": "intel.com",
+    "logoKey": "intel",
+    "careersUrl": null,
+    "sourceUrl": "https://intel.com/",
+    "aliases": [
+      "intel corporation"
+    ]
+  },
+  {
+    "slug": "linkedin",
+    "displayName": "LinkedIn",
+    "domain": "linkedin.com",
+    "logoKey": "linkedin",
+    "careersUrl": null,
+    "sourceUrl": "https://linkedin.com/",
+    "aliases": [
+      "linkedin corporation"
+    ]
+  },
+  {
+    "slug": "meta",
+    "displayName": "Meta",
+    "domain": "meta.com",
+    "logoKey": "meta",
+    "careersUrl": "https://www.metacareers.com/jobs/",
+    "sourceUrl": "https://www.metacareers.com/jobs/",
+    "aliases": [
+      "meta platforms, inc."
+    ]
+  },
+  {
+    "slug": "microsoft",
+    "displayName": "Microsoft",
+    "domain": "microsoft.com",
+    "logoKey": "microsoft",
+    "careersUrl": "https://jobs.careers.microsoft.com/",
+    "sourceUrl": "https://jobs.careers.microsoft.com/",
+    "aliases": [
+      "microsoft corporation"
+    ]
+  },
+  {
+    "slug": "netflix",
+    "displayName": "Netflix",
+    "domain": "netflix.com",
+    "logoKey": "netflix",
+    "careersUrl": "https://jobs.netflix.com/",
+    "sourceUrl": "https://jobs.netflix.com/",
+    "aliases": [
+      "netflix global llc",
+      "netflix, inc."
+    ]
+  },
+  {
+    "slug": "nvidia",
+    "displayName": "NVIDIA",
+    "domain": "nvidia.com",
+    "logoKey": "nvidia",
+    "careersUrl": null,
+    "sourceUrl": "https://nvidia.com/",
+    "aliases": [
+      "nvidia corporation"
+    ]
+  },
+  {
+    "slug": "openai",
+    "displayName": "OpenAI",
+    "domain": "openai.com",
+    "logoKey": "openai",
+    "careersUrl": "https://openai.com/careers/search/",
+    "sourceUrl": "https://openai.com/careers/search/",
+    "aliases": [
+      "openai opco, llc"
+    ]
+  },
+  {
+    "slug": "palantir",
+    "displayName": "Palantir",
+    "domain": "palantir.com",
+    "logoKey": "palantir",
+    "careersUrl": null,
+    "sourceUrl": "https://palantir.com/",
+    "aliases": [
+      "palantir technologies inc."
+    ]
+  },
+  {
+    "slug": "paypal",
+    "displayName": "PayPal",
+    "domain": "paypal.com",
+    "logoKey": "paypal",
+    "careersUrl": null,
+    "sourceUrl": "https://paypal.com/",
+    "aliases": [
+      "paypal, inc."
+    ]
+  },
+  {
+    "slug": "salesforce",
+    "displayName": "Salesforce",
+    "domain": "salesforce.com",
+    "logoKey": "salesforce",
+    "careersUrl": null,
+    "sourceUrl": "https://salesforce.com/",
+    "aliases": [
+      "salesforce, inc.",
+      "salesforce.com, inc."
+    ]
+  },
+  {
+    "slug": "snowflake",
+    "displayName": "Snowflake",
+    "domain": "snowflake.com",
+    "logoKey": "snowflake",
+    "careersUrl": null,
+    "sourceUrl": "https://snowflake.com/",
+    "aliases": [
+      "snowflake inc."
+    ]
+  },
+  {
+    "slug": "spotify",
+    "displayName": "Spotify",
+    "domain": "spotify.com",
+    "logoKey": "spotify",
+    "careersUrl": null,
+    "sourceUrl": "https://spotify.com/",
+    "aliases": [
+      "spotify usa, inc."
+    ]
+  },
+  {
+    "slug": "stripe",
+    "displayName": "Stripe",
+    "domain": "stripe.com",
+    "logoKey": "stripe",
+    "careersUrl": "https://stripe.com/jobs/search",
+    "sourceUrl": "https://stripe.com/jobs/search",
+    "aliases": [
+      "stripe, inc.",
+      "stripe, llc"
+    ]
+  },
+  {
+    "slug": "tesla",
+    "displayName": "Tesla",
+    "domain": "tesla.com",
+    "logoKey": "tesla",
+    "careersUrl": "https://www.tesla.com/careers/search",
+    "sourceUrl": "https://www.tesla.com/careers/search",
+    "aliases": [
+      "tesla, inc."
+    ]
+  },
+  {
+    "slug": "tiktok",
+    "displayName": "TikTok",
+    "domain": "tiktok.com",
+    "logoKey": "tiktok",
+    "careersUrl": null,
+    "sourceUrl": "https://tiktok.com/",
+    "aliases": [
+      "tiktok inc.",
+      "tiktok u.s. data security inc.",
+      "tiktok usds joint venture llc"
+    ]
+  },
+  {
+    "slug": "uber",
+    "displayName": "Uber",
+    "domain": "uber.com",
+    "logoKey": "uber",
+    "careersUrl": "https://www.uber.com/us/en/careers/",
+    "sourceUrl": "https://www.uber.com/us/en/careers/",
+    "aliases": [
+      "uber technologies, inc."
+    ]
+  }
+]

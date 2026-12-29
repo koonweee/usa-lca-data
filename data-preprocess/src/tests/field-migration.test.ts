@@ -1,3 +1,4 @@
+import { publish, type Release } from '../seed/release';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -35,6 +36,7 @@ describe.skipIf(!testUrl)('field backfill, API, and ingestion (PostgreSQL)', () 
     }
     await db.$executeRaw`INSERT INTO "ResumeSubmission" (name,email,"linkedinUrl") VALUES ('Keep','keep@example.test','https://example.test')`;
     execute('graphql-server/prisma/migrations/20260928010000_normalize_disclosure_fields/migration.sql');
+    execute('graphql-server/prisma/migrations/20261229000000_singapore_releases/migration.sql');
     loader = new DataLoader(); await loader.connect();
     // Compile the GraphQL server before this suite; exercise its actual resolvers and SQL.
     const server = path.join(root, 'graphql-server');
@@ -79,5 +81,37 @@ describe.skipIf(!testUrl)('field backfill, API, and ingestion (PostgreSQL)', () 
     expect(result.createdEmployers).toBe(1);expect(result.createdLCADisclosures).toBe(2);
     expect(await db.employer.findFirstOrThrow({where:{name:'New Company LLC'}})).toMatchObject({city:'Boston',state:'MA',postalCode:'02110-1234',postalCodeValid:true});
     const data=await query('{lcaDisclosures{stats(filters:{jobTitle:["Software Engineer"]}){totalCount}}}');expect(data.lcaDisclosures.stats.totalCount).toBe(5);
+  });
+
+  it('rolls back a failed batch and preserves revisions, attribution and edits on replay', async () => {
+    const values = { CASE_NUMBER:'revision', CASE_STATUS:'Certified', VISA_CLASS:'H-1B1 Singapore',
+      RECEIVED_DATE:'2025-09-25', DECISION_DATE:'2025-09-30', BEGIN_DATE:'2025-11-01',
+      SOC_CODE:'15-1252', SOC_TITLE:'Software Developer', EMPLOYER_NAME:'Microsoft Corporation',
+      EMPLOYER_CITY:'Redmond', EMPLOYER_POSTAL_CODE:'98052', NAICS_CODE:'123',
+      WORKSITE_CITY:'Seattle', WORKSITE_STATE:'WA', WAGE_RATE_OF_PAY_FROM:'50.25',
+      WAGE_UNIT_OF_PAY:'Hour', FULL_TIME_POSITION:'N', NEW_EMPLOYMENT:'1' };
+    const first: Release = { fiscalYear:2025,quarter:4,sourceUrl:'https://www.dol.gov/example.xlsx',
+      fileName:'example.xlsx',checksum:'1'.repeat(64),counts:{'H-1B1 Singapore':1},records:[{row:2,values}] };
+    const next: Release = {...first,fiscalYear:2026,quarter:1,checksum:'2'.repeat(64),records:[{row:3,
+      values:{...values,CASE_STATUS:'Certified - Withdrawn',ORIGINAL_CERT_DATE:values.DECISION_DATE,
+        DECISION_DATE:'2025-10-02',WORKSITE_CITY:undefined}}]};
+    const where={caseNumber:values.CASE_NUMBER};
+    await publish(db,null,[first,next],true);
+    expect(await db.lCADisclosure.findUnique({where})).toBeNull();
+    await expect(publish(db,null,[first,{...next,records:[...next.records,...next.records]}])).rejects.toThrow(/Multiple rows/);
+    expect(await db.disclosureRelease.count()).toBe(0);
+    await publish(db,null,[next,first]);
+    const current=await db.lCADisclosure.findUniqueOrThrow({where});
+    expect(current).toMatchObject({caseStatus:'Certified___Withdrawn',worksiteCity:'Seattle',fullTimePosition:false});
+    expect(current.offeredFrom?.toString()).toBe('50.25');
+    expect(await db.caseObservation.count({where})).toBe(2);
+    const org=await db.organization.findUniqueOrThrow({where:{slug:'microsoft'}});
+    expect(await db.employerOrganization.count({where:{employerUuid:current.employerUuid,organizationId:org.id}})).toBe(1);
+    await db.organization.update({where:{id:org.id},data:{careersUrl:null}});
+    const replay=await publish(db,null,[first,next]);
+    expect(replay.report.every(r=>r.skipped)).toBe(true);
+    expect((await db.organization.findUniqueOrThrow({where:{id:org.id}})).careersUrl).toBeNull();
+    expect((await db.lCADisclosure.findUniqueOrThrow({where})).releaseId).toBe(current.releaseId);
+    expect(await db.caseObservation.count({where})).toBe(2);
   });
 });

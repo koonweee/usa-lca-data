@@ -1,18 +1,18 @@
 # USA LCA Data Browser
 
-Browse H-1B, H-1B1 (Singapore/Chile), and E-3 (Australia) visa applications from the US Department of Labor.
+h1b1.work helps Singaporeans find U.S. employers using H-1B1 labor condition applications. The release importer retains Singapore cases and counts source rows by visa class.
 
-Full-stack application built with GraphQL, Apollo Server, Prisma ORM, PostgreSQL, React, Vite, TailwindCSS, and shadcn/ui.
-
-NOTE: Last ingested file was `LCA_Disclosure_Data_FY2020_Q5.xlsx`
+Apply migrations and replay historical releases before deploying the API and React client. See [client setup](react-client/README.md) and the [release runbook](docs/explorer-data-plan.md).
 
 ## Project Structure
 
 - **`data-preprocess/`** - Data processing pipeline for DOL XLSX files → JSON → PostgreSQL
 - **`graphql-server/`** - Apollo Server with Prisma ORM and PostgreSQL backend
-- **`react-client/`** - React frontend with Vite, TailwindCSS, and shadcn/ui components
+- **`react-client/`** - React/Vite explorer and prerendered guide
 
 ## Prerequisites
+
+- Python 3.9+ for the streaming DOL reader
 
 - [Bun](https://bun.sh/) - JavaScript runtime and package manager
 - [Docker](https://www.docker.com/) - For PostgreSQL database
@@ -65,10 +65,7 @@ cd react-client
 # Install dependencies
 bun install
 
-# Generate GraphQL types from the checked-in server schema
-bun run codegen
-
-# Start frontend development server (http://localhost:5173)
+# Start frontend development server (http://localhost:3000)
 bun run dev
 ```
 
@@ -110,9 +107,9 @@ bun run codegen           # Generate GraphQL types from local server schema
 ## Development Workflow
 
 1. **Start backend**: `cd graphql-server && bun run db:up && bun run dev`
-2. **Start frontend**: `cd react-client && bun run codegen && bun run dev`
+2. **Start frontend**: `cd react-client && bun run dev`
 3. **Access application**: 
-   - Frontend: http://localhost:5173
+   - Frontend: http://localhost:3000
    - GraphQL Playground: http://localhost:4000
    - Database Studio: `npx prisma studio` (from graphql-server/)
 
@@ -120,17 +117,14 @@ bun run codegen           # Generate GraphQL types from local server schema
 
 - **Database**: PostgreSQL with Prisma ORM, UUID primary keys, full-text search
 - **Backend**: Apollo Server with Nexus GraphQL, custom scalars (BigInt, DateTime)
-- **Frontend**: React with TanStack Table, Apollo Client, infinite scroll, dark mode
+- **Frontend**: React with a cached Singapore-only read, browser-side search, pagination and system theme
 - **Type safety**: GraphQL Codegen generates frontend types from the local server schema
 
 ### Employer and job-title search
 
-The desktop and mobile dropdowns use case-insensitive literal substring matching:
-`open` matches OpenAI and `soft` matches Software Engineer. Job-title search also
-collapses whitespace to match stored normalized titles. `%`, `_`, and backslashes
-are literal input, not SQL wildcards. Blank searches return the usual options.
-Active filters, counts, ordering, and pagination are preserved; selecting a title
-still applies an exact normalized-title filter.
+The explorer searches company names, titles and case numbers by words, with a separate worksite filter. Suggestions use literal substring matching. Unsubmitted text stays separate from the active search and export.
+
+The existing GraphQL facet queries remain available for other clients.
 
 Migration `20260929000000_trigram_facet_search` enables PostgreSQL `pg_trgm` and adds
 GIN indexes on `Employer.name` and `LCADisclosure.normalizedJobTitle`. Apply it with
@@ -153,8 +147,7 @@ TEST_POSTGRES_CONTAINER=lca-search-tests npm test
 docker stop lca-search-tests
 ```
 
-The [API usage audit](docs/api-usage-audit.md) distinguishes active frontend calls,
-dormant components/documents, and fields with no frontend callers.
+The [API usage audit](docs/api-usage-audit.md) describes the previous GraphQL client.
 
 ## Troubleshooting
 
@@ -177,14 +170,14 @@ cd react-client && bun run codegen
 
 ### Port Conflicts
 - GraphQL Server: Port 4000
-- React Client: Port 5173  
+- React Client: Port 3000
 - PostgreSQL: Port 5432
 
 Change ports in respective config files if needed.
 
 ## Data Pipeline
 
-Raw DOL XLSX files → JSON conversion → PostgreSQL via Prisma → GraphQL API → React frontend
+Raw DOL XLSX files → JSON conversion → PostgreSQL via Prisma → /explorer/v1.json → React frontend
 
 Seed metadata is tracked in PostgreSQL (`SeedRun`, `SeedRunQuarter`, `SeededQuarter`) so incremental runs can skip already-seeded fiscal quarters and report dataset coverage.
 

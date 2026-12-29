@@ -1,6 +1,15 @@
 # LCA Data ETL Pipeline
 
-A TypeScript-based ETL (Extract, Transform, Load) pipeline for processing H-1B, H-1B1, and E-3 visa LCA disclosure data from the US Department of Labor XLSX files.
+The seed runner imports H-1B1 Singapore cases from DOL workbooks. It counts all visa classes during extraction and stores the Singapore observations with their source release.
+
+Use Python 3.9+ and Node 20+. The seed Docker image includes the Python runtime. See [the release runbook](../docs/explorer-data-plan.md) for migration, dry run, backfill and rollback. The historical command expects official filenames such as `LCA_Disclosure_Data_FY2025_Q4.xlsx`.
+
+```sh
+npm run seed:backfill -- ./raw_xlsx
+npm run seed:backfill -- ./raw_xlsx --apply
+```
+
+The first invocation rolls back its transaction. The second publishes every supplied workbook together. The incremental runner publishes one quarter per transaction and uses the same release validation and organization linking.
 
 > **Note**: DOL LCA disclosure files for 2020+ can be downloaded from `https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2021_Q1.xlsx` (update FY202* and Q* as needed)
 
@@ -16,7 +25,7 @@ This pipeline processes real DOL XLSX files through three stages:
 
 ### Core Components
 
-- **`extract.ts`**: XLSX file parser that streams DOL disclosure data with column validation
+- **`src/seed/read_disclosure.py`** streams workbooks for release imports. `extract.ts` remains available for general spreadsheet utilities.
 - **`transform.ts`**: Type-safe data transformation using Prisma types and Zod schemas
 - **`load.ts`**: Database operations with batch processing and error handling
 - **`pipeline.ts`**: CLI orchestrator for batch processing multiple XLSX files
@@ -90,8 +99,7 @@ spreadsheets fail the command; they are not successful no-ops. Requests have bou
 timeouts and redirects stay on approved hosts. Already imported releases are skipped.
 Only releases currently linked by DOL are discovered; omitted historical releases
 are not guessed. Downloads validate the spreadsheet signature and the extractor checks
-required columns before processing rows. Ingestion can commit earlier batches before
-a later row fails; a retry relies on case-number deduplication, not an all-file rollback.
+required columns before processing rows. Each incremental release publishes in one transaction. A failure leaves the last successful import intact.
 
 ### Data Analysis Tools
 
@@ -231,7 +239,7 @@ one another.
    and seed runner, then resume imports. Container builds already generate the client.
 
 Do **not** reset the database or re-seed all quarters for this change. Existing
-application records are updated by the migration, not by `seed:run --force`.
+application records are updated by the migration. Forced seed runs also replay revised workbooks.
 
 The migration contains a frozen mapping snapshot so it remains reproducible. For
 future mapping changes, run the tests and add a new data migration if existing
@@ -267,8 +275,7 @@ reported in import warnings. This flag validates US ZIP **format**, not whether 
 exists. No missing zeroes are guessed. The API exposes the flag for inspection.
 
 Optional worksite city/state/postal columns are now retained on future imports, with
-matching and validation fields. Missing historical locations stay missing; no full
-re-seed is required or performed. Raw disclosure source values remain unchanged.
+matching and validation fields. Use the release backfill to restore historical locations from DOL. Original values are retained in the observation history.
 
 Deploy migration `20260928010000_normalize_disclosure_fields` before starting the new API
 and importer. It backfills existing titles and locations, merges only employer records

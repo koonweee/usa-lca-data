@@ -2,7 +2,13 @@ import { Prisma } from '../../graphql-server/node_modules/@prisma/client';
 import { RawLCARecord } from './extract';
 import { employerMatchingKey, resolveEmployerName } from './employer-normalize';
 import { PrismaCreateInputs } from './types';
-import { cleanText, textMatchingKey, normalizeState, normalizePostalCode, isValidUSPostalCode } from './field-normalize';
+import {
+  cleanText,
+  textMatchingKey,
+  normalizeState,
+  normalizePostalCode,
+  isValidUSPostalCode,
+} from './field-normalize';
 
 /**
  * Data extracted from XLSX are strings. Parse them as needed for DB entity insertion.
@@ -18,10 +24,10 @@ export class DataTransformer {
 
   static parseBigInt(value?: string): bigint | null {
     if (!value) {
-      return null
+      return null;
     }
     if (isNaN(Number(value))) {
-      throw new Error(`Failed to parse bigInt from ${value}`)
+      throw new Error(`Failed to parse bigInt from ${value}`);
     }
     return BigInt(Math.round(parseFloat(value)));
   }
@@ -31,11 +37,13 @@ export class DataTransformer {
    * Throws if the provided string value does not have a mapping
    */
   static mapEnum<T>(stringValue: string, mapping: Map<string, T>): T {
-    const mappedValue = mapping.get(stringValue)
+    const mappedValue = mapping.get(stringValue);
     if (!mappedValue) {
-      throw new Error(`Invalid string to enum mapping for string value: ${stringValue} and mapping ${JSON.stringify(mapping, null, 2)}`)
+      throw new Error(
+        `Invalid string to enum mapping for string value: ${stringValue} and mapping ${JSON.stringify(mapping, null, 2)}`,
+      );
     }
-    return mappedValue
+    return mappedValue;
   }
 
   static mapCaseStatus(status: string): Prisma.$LCADisclosurePayload['scalars']['caseStatus'] {
@@ -45,7 +53,7 @@ export class DataTransformer {
       ['Denied', 'Denied'],
       ['Withdrawn', 'Withdrawn'],
     ]);
-    
+
     return DataTransformer.mapEnum(status, mapping);
   }
 
@@ -56,13 +64,13 @@ export class DataTransformer {
       ['H-1B1 Singapore', 'H_1B1_Singapore'],
       ['E-3 Australian', 'E_3_Australian'],
     ]);
-    
+
     return DataTransformer.mapEnum(visaClass, mapping);
   }
 
   static mapPayUnit(unit?: string): Prisma.$LCADisclosurePayload['scalars']['wageRateOfPayUnit'] | null {
     if (!unit) {
-      return null
+      return null;
     }
     const mapping = new Map<string, Prisma.$LCADisclosurePayload['scalars']['wageRateOfPayUnit']>([
       ['Hour', 'Hour'],
@@ -71,31 +79,32 @@ export class DataTransformer {
       ['Month', 'Month'],
       ['Year', 'Year'],
     ]);
-    
+
     return DataTransformer.mapEnum(unit, mapping);
   }
 
   private transformForPrisma(record: RawLCARecord): PrismaCreateInputs {
-    const { /** Case details */
+    const {
+      /** Case details */
       CASE_NUMBER,
       CASE_STATUS,
       VISA_CLASS,
       RECEIVED_DATE,
       DECISION_DATE,
-      
+
       /** Job details */
       JOB_TITLE,
       SOC_CODE,
       SOC_TITLE,
       BEGIN_DATE,
-    
+
       /** Wage details */
       WAGE_RATE_OF_PAY_FROM,
       WAGE_RATE_OF_PAY_TO,
       WAGE_UNIT_OF_PAY,
       PREVAILING_WAGE,
       PW_UNIT_OF_PAY,
-      
+
       /** Employer details */
       EMPLOYER_NAME,
       TRADE_NAME_DBA,
@@ -109,12 +118,45 @@ export class DataTransformer {
       EMPLOYER_PHONE,
       EMPLOYER_PHONE_EXT,
       NAICS_CODE,
-    } = record
+    } = record;
 
-    const decisionDateRaw = DECISION_DATE ?? RECEIVED_DATE;
-    if (!decisionDateRaw) {
-      throw new Error(`Missing both DECISION_DATE and RECEIVED_DATE for case ${CASE_NUMBER}`);
-    }
+    const decimal = (value?: string) => (value?.trim() ? new Prisma.Decimal(value).toDecimalPlaces(4) : null);
+    const count = (value?: string) => {
+      if (!value?.trim()) return null;
+      const n = Number(value);
+      if (!Number.isSafeInteger(n) || n < 0) throw Error('Invalid position count for ' + CASE_NUMBER);
+      return n;
+    };
+    const unit = DataTransformer.mapPayUnit(WAGE_UNIT_OF_PAY);
+    const from = decimal(WAGE_RATE_OF_PAY_FROM);
+    const to = decimal(WAGE_RATE_OF_PAY_TO);
+    const flags: string[] = [];
+    const annualFactor = { Year: 1, Month: 12, Hour: 2080, Week: 52, Bi_Weekly: 26 };
+    if (!unit || !from || from.lte(0)) flags.push('missing-pay');
+    else if (unit !== 'Year' && from.mul(annualFactor[unit]).gt(2000000)) flags.push('review-unit');
+    if (from && to && to.gt(0) && to.lt(from)) flags.push('inverted-range');
+    const fullTime = record.FULL_TIME_POSITION?.trim().toUpperCase();
+    const positions = count(record.TOTAL_WORKER_POSITIONS);
+    const intents = [
+      record.NEW_EMPLOYMENT,
+      record.CONTINUED_EMPLOYMENT,
+      record.CHANGE_PREVIOUS_EMPLOYMENT,
+      record.NEW_CONCURRENT_EMPLOYMENT,
+      record.CHANGE_EMPLOYER,
+      record.AMENDED_PETITION,
+    ].map(count);
+    if (
+      positions !== null &&
+      intents.every((n) => n !== null) &&
+      intents.reduce<number>((a, b) => a + (b ?? 0), 0) !== positions
+    )
+      flags.push('position-mismatch');
+    if (fullTime && !['Y', 'N'].includes(fullTime)) flags.push('unknown-schedule');
+    if (
+      record.WORKSITE_CITY?.trim().toUpperCase() === 'LHLKKH' &&
+      normalizeState(record.WORKSITE_STATE) === 'AK'
+    )
+      flags.push('review-city');
 
     const employer: PrismaCreateInputs['employer'] = {
       naicsCode: NAICS_CODE,
@@ -125,34 +167,49 @@ export class DataTransformer {
       state: normalizeState(EMPLOYER_STATE),
       postalCode: normalizePostalCode(EMPLOYER_POSTAL_CODE),
       postalCodeValid: isValidUSPostalCode(normalizePostalCode(EMPLOYER_POSTAL_CODE)),
-    }
+    };
 
     const socJob: PrismaCreateInputs['socJob'] = {
       code: SOC_CODE,
-      title: SOC_TITLE
-    }
+      title: SOC_TITLE,
+    };
 
-    const jobTitle = cleanText(JOB_TITLE ?? '') || cleanText(SOC_TITLE);
+    const jobTitle = cleanText(JOB_TITLE ?? '') || null;
     const worksiteCity = record.WORKSITE_CITY == null ? null : cleanText(record.WORKSITE_CITY);
-    const worksitePostalCode = record.WORKSITE_POSTAL_CODE == null ? null : normalizePostalCode(record.WORKSITE_POSTAL_CODE);
+    const worksitePostalCode =
+      record.WORKSITE_POSTAL_CODE == null ? null : normalizePostalCode(record.WORKSITE_POSTAL_CODE);
     const lcaDisclosure: PrismaCreateInputs['lcaDisclosure'] = {
       caseNumber: CASE_NUMBER,
       jobTitle,
-      normalizedJobTitle: textMatchingKey(jobTitle) || null,
+      normalizedJobTitle: textMatchingKey(jobTitle ?? '') || null,
       worksiteCity,
       normalizedWorksiteCity: worksiteCity == null ? null : textMatchingKey(worksiteCity) || null,
       worksiteState: normalizeState(record.WORKSITE_STATE),
       worksitePostalCode,
       worksitePostalCodeValid: worksitePostalCode == null ? null : isValidUSPostalCode(worksitePostalCode),
-      fullTimePosition: true,
+      fullTimePosition: fullTime === 'Y' ? true : fullTime === 'N' ? false : null,
+      originalCertDate: record.ORIGINAL_CERT_DATE
+        ? DataTransformer.parseDate(record.ORIGINAL_CERT_DATE, 'ORIGINAL_CERT_DATE')
+        : null,
+      offeredFrom: from,
+      offeredTo: to,
+      prevailingAmount: decimal(PREVAILING_WAGE),
+      prevailingWageRateOfPayUnit: DataTransformer.mapPayUnit(PW_UNIT_OF_PAY),
+      totalPositions: positions,
+      newEmployment: intents[0],
+      continuedEmployment: intents[1],
+      changePreviousEmployment: intents[2],
+      newConcurrentEmployment: intents[3],
+      changeEmployer: intents[4],
+      amendedPetition: intents[5],
+      qualityFlags: flags,
       receivedDate: DataTransformer.parseDate(RECEIVED_DATE, 'RECEIVED_DATE'),
-      decisionDate: DataTransformer.parseDate(decisionDateRaw, 'DECISION_DATE'),
+      decisionDate: DECISION_DATE ? DataTransformer.parseDate(DECISION_DATE, 'DECISION_DATE') : null,
       beginDate: DataTransformer.parseDate(BEGIN_DATE, 'BEGIN_DATE'),
       wageRateOfPayFrom: DataTransformer.parseBigInt(WAGE_RATE_OF_PAY_FROM),
       wageRateOfPayTo: DataTransformer.parseBigInt(WAGE_RATE_OF_PAY_TO),
       prevailingWageRateOfPay: DataTransformer.parseBigInt(PREVAILING_WAGE),
-      // TODO: This OR will not work properly (it will error out of first one is invalid)
-      wageRateOfPayUnit: DataTransformer.mapPayUnit(WAGE_UNIT_OF_PAY) || DataTransformer.mapPayUnit(PW_UNIT_OF_PAY),
+      wageRateOfPayUnit: unit,
       caseStatus: DataTransformer.mapCaseStatus(CASE_STATUS),
       visaClass: DataTransformer.mapVisaClass(VISA_CLASS),
     };
@@ -160,12 +217,12 @@ export class DataTransformer {
     return {
       employer,
       socJob,
-      lcaDisclosure
-    }
+      lcaDisclosure,
+    };
   }
 
   async transformData(rawRecords: RawLCARecord[]): Promise<PrismaCreateInputs[]> {
     console.log(`Transforming ${rawRecords.length} raw records...`);
-    return rawRecords.map(this.transformForPrisma)
+    return rawRecords.map(this.transformForPrisma);
   }
 }

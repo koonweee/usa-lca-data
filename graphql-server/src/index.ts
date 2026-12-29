@@ -5,6 +5,7 @@ import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHt
 import { ApolloServer } from '@apollo/server';
 import { expressMiddleware } from '@apollo/server/express4';
 import { createServer } from 'http';
+import { explorerHandler, readExplorer } from './explorer';
 import { createHttpApp } from './http';
 import { LIMITS, protectionPlugin } from './protection';
 
@@ -21,11 +22,13 @@ async function startApolloServer() {
       ApolloServerPluginCacheControl({ defaultMaxAge: 3600 * 6, calculateHttpHeaders: true })],
   });
   await server.start();
+  app.get('/explorer/v1.json', explorerHandler(() => readExplorer(context.prisma)));
   app.use('/', expressMiddleware(server, { context: async () => context }));
   // Fail startup if a driver/configuration change silently drops the DB timeout.
   const timeout = await context.prisma.$queryRaw<{ statement_timeout: string }[]>`SHOW statement_timeout`;
   if (timeout[0]?.statement_timeout !== '5s') throw new Error('Database statement timeout is not active');
-  await new Promise<void>(resolve => httpServer.listen(4000, resolve));
-  console.log('GraphQL ready on port 4000; database statement timeout 5s');
+  const port = Number(process.env.PORT || 4000);
+  await new Promise<void>(resolve => httpServer.listen(port, process.env.HOST || '0.0.0.0', resolve));
+  console.log('GraphQL ready on port', port);
 }
 startApolloServer().catch(() => { console.error('GraphQL startup failed'); process.exit(1); });

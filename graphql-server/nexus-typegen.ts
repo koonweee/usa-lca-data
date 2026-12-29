@@ -101,8 +101,8 @@ export interface NexusGenObjects {
     beginDate: NexusGenScalars['DateTime']; // DateTime!
     caseNumber: string; // ID!
     caseStatus: NexusGenEnums['casestatus']; // casestatus!
-    decisionDate: NexusGenScalars['DateTime']; // DateTime!
-    fullTimePosition: boolean; // Boolean!
+    decisionDate?: NexusGenScalars['DateTime'] | null; // DateTime
+    fullTimePosition?: boolean | null; // Boolean
     jobTitle?: string | null; // String
     normalizedWorksiteCity?: string | null; // String
     prevailingWageRateOfPay?: NexusGenScalars['BigInt'] | null; // BigInt
@@ -187,9 +187,9 @@ export interface NexusGenFieldTypes {
     beginDate: NexusGenScalars['DateTime']; // DateTime!
     caseNumber: string; // ID!
     caseStatus: NexusGenEnums['casestatus']; // casestatus!
-    decisionDate: NexusGenScalars['DateTime']; // DateTime!
+    decisionDate: NexusGenScalars['DateTime'] | null; // DateTime
     employer: NexusGenRootTypes['Employer']; // Employer!
-    fullTimePosition: boolean; // Boolean!
+    fullTimePosition: boolean | null; // Boolean
     jobTitle: string | null; // String
     normalizedWorksiteCity: string | null; // String
     prevailingWageRateOfPay: NexusGenScalars['BigInt'] | null; // BigInt

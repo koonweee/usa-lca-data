@@ -9,6 +9,16 @@ export const COLUMN_NAMES_TO_EXTRACT: Record<keyof RawLCADisclosure, null> =  {
   RECEIVED_DATE: null,
   DECISION_DATE: null,
   
+  ORIGINAL_CERT_DATE: null,
+  FULL_TIME_POSITION: null,
+  TOTAL_WORKER_POSITIONS: null,
+  NEW_EMPLOYMENT: null,
+  CONTINUED_EMPLOYMENT: null,
+  CHANGE_PREVIOUS_EMPLOYMENT: null,
+  NEW_CONCURRENT_EMPLOYMENT: null,
+  CHANGE_EMPLOYER: null,
+  AMENDED_PETITION: null,
+
   /** Job details */
   JOB_TITLE: null,
   SOC_CODE: null,

@@ -9,6 +9,16 @@ export const RawLCADisclosureSchema = z.object({
   RECEIVED_DATE: z.string(),
   DECISION_DATE: z.string().optional(),
   
+  ORIGINAL_CERT_DATE: z.string().optional(),
+  FULL_TIME_POSITION: z.string().optional(),
+  TOTAL_WORKER_POSITIONS: z.string().optional(),
+  NEW_EMPLOYMENT: z.string().optional(),
+  CONTINUED_EMPLOYMENT: z.string().optional(),
+  CHANGE_PREVIOUS_EMPLOYMENT: z.string().optional(),
+  NEW_CONCURRENT_EMPLOYMENT: z.string().optional(),
+  CHANGE_EMPLOYER: z.string().optional(),
+  AMENDED_PETITION: z.string().optional(),
+
   /** Job details */
   JOB_TITLE: z.string().optional(),
   SOC_CODE: z.string(),
@@ -30,12 +40,12 @@ export const RawLCADisclosureSchema = z.object({
   /** Employer details */
   EMPLOYER_NAME: z.string(),
   TRADE_NAME_DBA: z.string().optional(),
-  EMPLOYER_ADDRESS1: z.string(),
+  EMPLOYER_ADDRESS1: z.string().optional(),
   EMPLOYER_ADDRESS2: z.string().optional(),
   EMPLOYER_CITY: z.string(),
   EMPLOYER_STATE: z.string().optional(),
   EMPLOYER_POSTAL_CODE: z.string(),
-  EMPLOYER_COUNTRY: z.string(),
+  EMPLOYER_COUNTRY: z.string().optional(),
   EMPLOYER_PROVINCE: z.string().optional(),
   EMPLOYER_PHONE: z.string().optional(),
   EMPLOYER_PHONE_EXT: z.string().optional(),
@@ -51,5 +61,5 @@ export type RawLCADisclosure = z.infer<typeof RawLCADisclosureSchema>;
 export interface PrismaCreateInputs {
   employer: Prisma.EmployerCreateInput,
   socJob: Prisma.SOCJobCreateInput,
-  lcaDisclosure: Omit<Prisma.LCADisclosureCreateInput, 'employer' | 'socJob'>
+  lcaDisclosure: Omit<Prisma.LCADisclosureCreateInput, 'employer' | 'socJob' | 'release'>
 }

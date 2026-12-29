@@ -1,93 +1,259 @@
-import type { ReactNode } from "react";
+import { Fragment } from "react";
+import type { ProfileLink } from "../explorer/model";
 
-function GuideTip({ label, children }: { label: string; children: ReactNode }) {
+export function GuideContent({
+  returnUrl,
+  examples,
+}: {
+  returnUrl: string;
+  examples: ProfileLink[];
+}) {
   return (
-    <aside className="guide-tip">
-      <span aria-hidden="true">💡</span>
-      <div>
-        <p className="guide-tip-label"><strong>{label}</strong></p>
-        {children}
-      </div>
-    </aside>
-  );
-}
-
-export function GuideContent() {
-  return (
-    <div className="guide-content">
-
-<GuideTip label="Tip #0">
-<p>H-1B1 is a special class of the H-1B visa, granted with a cap of 5,400 Singaporeans per year due to a free trade agreement.</p>
-<p>We are 4,000 placements away from that cap. So a properly handled visa application is virtually guaranteed to succeed!</p>
-</GuideTip>
-<h2 id="costs">Understanding H-1B1 visa costs for employers</h2>
-<p>If you&#x27;re considering hiring talent through the H-1B1 visa program, one of the first questions you&#x27;ll likely have is about the costs involved. Let&#x27;s break down the fees based on your company&#x27;s size:</p>
-<h3>For companies with 25 or fewer employees</h3>
-<p>The total cost comes to $1,510, which includes:</p>
-<ul>
-<li>USCIS I-129 filing fee: $460</li>
-<li>USCIS Asylum Program fee: $300</li>
-<li>USCIS ACWIA fee: $750</li>
-</ul>
-<h3>For larger companies (more than 25 employees)</h3>
-<p>The total cost ranges from $2,830 to $2,880, depending on your filing method:</p>
-<ul>
-<li>USCIS I-129 filing fee: $780 (paper) or $730 (online)</li>
-<li>USCIS Asylum Program fee: $600</li>
-<li>USCIS ACWIA fee: $1,500</li>
-</ul>
-<p><strong>Note:</strong> When calculating your company size, remember to count full-time equivalent employees, including both full-time workers and part-time workers converted to full-time equivalents. This calculation should include employees across all subsidiaries and affiliates.</p>
-<GuideTip label="Tip #1">
-<p>You don’t have to pay this USCIS fee! If a Singaporean processes this visa at the U.S. Embassy in Singapore, you can skip the filing fee. The prospective employee only needs to pay the $205 MRV fee and nothing else.</p>
-</GuideTip>
-<h2 id="timeline">H-1B1 visa processing timeline: a guide for employers</h2>
-<p>Understanding the H-1B1 visa processing timeline is crucial for effective workforce planning. Here&#x27;s a comprehensive breakdown of the key timeframes, which should take around one month, starting from LCA approval:</p>
-<h3>Key processing times</h3>
-<ul>
-<li><strong>Labor Condition Application (LCA):</strong> one week of processing time</li>
-<li><strong>Visa processing (two options):</strong><ol>
-<li><strong>In Singapore via the U.S. Embassy:</strong> Approximately two weeks to secure an interview appointment. The visa decision will be given during the interview itself. There is no delay. Collecting the passport with the visa stamp takes two weeks or less, usually one week.</li>
-<li><strong>In the U.S. via USCIS:</strong> Could take up to one month.</li>
-</ol></li>
-</ul>
-<h3>Flexible application timeline</h3>
-<p>One of the major advantages of the H-1B1 visa is its flexibility. Unlike regular H-1B visas:</p>
-<ul>
-<li>You can file petitions at any time during the year; there&#x27;s no April deadline when the H-1B quota renews.</li>
-<li>Employees can begin working at any time of the year; you&#x27;re not restricted to an October 1 start date.</li>
-<li>The quota for H-1B1 visas is rarely reached, providing nearly 100% certainty in the application process.</li>
-</ul>
-<p>An approved LCA alone does not authorize employment. The employee must also have immigration status that permits the proposed work, and the applicable employment start date must have arrived. Source: <a href="https://flag.dol.gov/programs/LCA">https://flag.dol.gov/programs/LCA</a> </p>
-<GuideTip label="Tip #2">
-<p>To minimize processing time, consider using the U.S. consular processing route, which typically takes about two weeks in Singapore versus one month at USCIS.</p>
-</GuideTip>
-<p><strong>Reminder (standard practice for all visa workers):</strong> On or within 30 days before the date the LCA is filed with ETA, provide notice of the employer&#x27;s intent to hire H-1B, H-1B1, or E-3 workers. The employer must provide this notice to the bargaining representative of workers in the occupation in which the H-1B, H-1B1, or E-3 worker will be employed. If there is no bargaining representative, the employer must post such notices in conspicuous locations at the intended place(s) of employment, or provide them electronically.</p>
-<h2 id="documentation">Essential guide: H-1B1 visa documentation</h2>
-<p>Getting your H-1B1 visa documentation right is crucial for a successful application. Here&#x27;s everything employers need to know, including some valuable insider tips.</p>
-<h3>Required documentation</h3>
-<p>The key documents needed for an H-1B1 visa application include:</p>
-<ul>
-<li><strong>Labor Condition Application (LCA):</strong> Submit Form 9035/9035E</li>
-<li><strong>Pre-filing notice:</strong> Must be submitted 30 days before the LCA filing with the Department of Labor, including:<ul>
-<li>Indicate that H-1B workers are sought</li>
-<li>Identify the number of H-1B employees the employer plans to hire</li>
-<li>State the occupational classification of the H-1B employees</li>
-<li>State the wages offered (they need to be fair market wages)</li>
-<li>State the period of employment</li>
-<li>State the locations at which the H-1B employees will work</li>
-<li>Where there is no collective bargaining representative, state that the LCAs are available for public inspection at the employer&#x27;s U.S. principal place of business or at the worksite</li>
-</ul></li>
-<li><strong>Core documentation the employee needs to receive from the employer:</strong><ul>
-<li><strong>Approval notice:</strong> (optional if the visa is handled by the U.S. Embassy in Singapore) File Form I-129 to obtain an I-797 H-1B1 approval notice from U.S. Citizenship and Immigration Services (USCIS)</li>
-<li><strong>Approved LCA:</strong> Certified Labor Condition Application (LCA) to prove that the company meets the criteria for sponsoring an H-1B1 visa</li>
-<li><strong>Employment verification:</strong> A letter that confirms your employment, including your name, position, employment dates, and a brief job description</li>
-<li><strong>Passport:</strong> A valid passport with biographical data and an expiration date</li>
-</ul></li>
-</ul>
-<GuideTip label="That’s it!">
-<p>This is the simplest visa to obtain ever, thanks to the good legal standing between Singapore and the U.S.</p>
-<p>Make sure your candidate has all of these documents before consular processing at the U.S. Embassy in Singapore.</p>
-</GuideTip>
-    </div>
+    <article className="guideCopy">
+      <section id="overview">
+        <h2>Who can apply?</h2>
+        <p>
+          The H-1B1 lets Singaporean citizens work temporarily in the United
+          States in a specialty occupation. Start with a written offer from a
+          U.S. employer. The role generally needs to require a degree in a
+          specific field, and the applicant must show the relevant
+          qualifications or their equivalent.
+        </p>
+        <p>
+          The{" "}
+          <a
+            href="https://fam.state.gov/fam/09FAM/09FAM040210.html"
+            target="_blank"
+            rel="noopener"
+          >
+            State Department’s H-1B1 guidance
+          </a>{" "}
+          sets an annual limit of 5,400 for Singapore.
+        </p>
+        <h3 id="comparison">H-1B1 vs H-1B</h3>
+        <p>
+          For{" "}
+          <a
+            href="https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+            target="_blank"
+            rel="noopener"
+          >
+            consular applications
+          </a>{" "}
+          in specialty occupations, both visas require a certified Labor
+          Condition Application (LCA).
+        </p>
+        <table aria-label="H-1B1 and H-1B visa requirements for specialty occupations">
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">H-1B1</th>
+              <th scope="col">H-1B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Citizenship</th>
+              <td>Singapore or Chile</td>
+              <td>No nationality requirement</td>
+            </tr>
+            <tr>
+              <th scope="row">Employer petition</th>
+              <td>Generally not required</td>
+              <td>Approval required</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="employer">
+        <h2>What the employer does</h2>
+        <p>
+          Before a candidate applies at a U.S. consulate, the employer needs a
+          certified LCA covering the role.
+        </p>
+        <ol>
+          <li>
+            <strong>Confirm the job and worksite.</strong> Identify the duties,
+            location, dates and offered pay. The required wage is generally the
+            higher of the prevailing wage for that occupation and area or the
+            employer’s actual wage for comparable workers.
+          </li>
+          <li>
+            <strong>Give the required notice.</strong> Follow the{" "}
+            <a
+              href="https://beta.dol.gov/research-data/fact-sheets/fact-sheet-62m-h1b-notice"
+              target="_blank"
+              rel="noopener"
+            >
+              worker notification rules
+            </a>{" "}
+            on the filing date or within the preceding 30 days. The method
+            depends on whether a bargaining representative covers the
+            occupation.
+          </li>
+          <li>
+            <strong>File the LCA.</strong> Submit Form ETA-9035/9035E through
+            the{" "}
+            <a
+              href="https://flag.dol.gov/programs/LCA"
+              target="_blank"
+              rel="noopener"
+            >
+              Department of Labor’s FLAG system
+            </a>
+            . Once certified, give the applicant the signed copy marked “H-1B1
+            Singapore” and the written offer.
+          </li>
+        </ol>
+      </section>
+      <section id="costs">
+        <h2>What does it cost?</h2>
+        <h3>Applying at a U.S. consulate</h3>
+        <p>
+          For a direct H-1B1 visa application abroad, the employer generally
+          doesn’t need to file a petition with U.S. Citizenship and Immigration
+          Services (USCIS) first. The applicant should check the{" "}
+          <a
+            href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html"
+            target="_blank"
+            rel="noopener"
+          >
+            visa fee schedule
+          </a>{" "}
+          and the{" "}
+          <a
+            href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Singapore.html"
+            target="_blank"
+            rel="noopener"
+          >
+            Singapore reciprocity table
+          </a>{" "}
+          before paying.
+        </p>
+        <h3>Changing or extending status in the U.S.</h3>
+        <p>
+          For a Form I-129 petition, check the{" "}
+          <a
+            href="https://www.uscis.gov/forms/filing-fees/fee-schedule"
+            target="_blank"
+            rel="noopener"
+          >
+            USCIS fee schedule
+          </a>{" "}
+          for the applicable employer category and any additional fees. Budget
+          separately for legal support.
+        </p>
+      </section>
+      <section id="timeline">
+        <h2>Planning the start date</h2>
+        <dl>
+          <div>
+            <dt>Earliest LCA filing</dt>
+            <dd>Six months before the proposed start date</dd>
+          </div>
+          <div>
+            <dt>
+              <a
+                href="https://flag.dol.gov/programs/LCA"
+                target="_blank"
+                rel="noopener"
+              >
+                LCA review
+              </a>
+            </dt>
+            <dd>Within seven working days</dd>
+          </div>
+          <div>
+            <dt>Interview and visa processing</dt>
+            <dd>Varies by location and case</dd>
+          </div>
+        </dl>
+        <p>
+          Check{" "}
+          <a
+            href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html"
+            target="_blank"
+            rel="noopener"
+          >
+            appointment estimates
+          </a>{" "}
+          and allow time for passport return. Confirm the candidate’s work
+          authorization and earliest start date.
+        </p>
+      </section>
+      <section id="documentation">
+        <h2>Documents to prepare</h2>
+        <p>
+          For a consular application, compare these items with the latest{" "}
+          <a
+            href="https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html"
+            target="_blank"
+            rel="noopener"
+          >
+            temporary worker visa instructions
+          </a>{" "}
+          and the appointment confirmation.
+        </p>
+        <h3>From the employer</h3>
+        <ul>
+          <li>
+            A signed, certified LCA for H-1B1 Singapore covering the position.
+          </li>
+          <li>
+            A written offer or contract describing the role, duties, pay,
+            worksite and intended employment period.
+          </li>
+          <li>Evidence of any applicable employer fee payments.</li>
+        </ul>
+        <h3>From the applicant</h3>
+        <ul>
+          <li>
+            A valid Singapore passport, DS-160 confirmation page, and photo and
+            fee receipt as required by the consulate.
+          </li>
+          <li>
+            Evidence of relevant qualifications, such as a degree, transcripts
+            or an evaluation of equivalent credentials.
+          </li>
+          <li>
+            Evidence that the stay is temporary and any additional documents the
+            consulate requests.
+          </li>
+        </ul>
+      </section>
+      <section id="jobs">
+        <h2>For job seekers</h2>
+        <p>
+          {examples.length > 0 && (
+            <>
+              {examples.map(({ name, path }, i) => (
+                <Fragment key={path}>
+                  {i > 0 && (i === examples.length - 1 ? " and " : ", ")}
+                  <a href={path}>{name}</a>
+                </Fragment>
+              ))}{" "}
+              {examples.length === 1 ? "has" : "have"} filed for
+              Singaporeans.{" "}
+            </>
+          )}
+          <a href="/?intent=newEmployment">Search new employment filings</a> by
+          role or city, then check the employer’s careers page for openings.
+        </p>
+        <blockquote>
+          <strong>Talking to a recruiter</strong>
+          <p>
+            “I’m a Singapore citizen and may qualify for the H-1B1. If I apply
+            at a U.S. consulate, would your team be open to filing a Labor
+            Condition Application for this role?”
+          </p>
+        </blockquote>
+        <p className="reviewDate">
+          Last reviewed <time dateTime="2026-12-29">December 29, 2026</time>
+        </p>
+        <a className="primary" href={returnUrl}>
+          Find H-1B1 employers
+        </a>
+      </section>
+    </article>
   );
 }

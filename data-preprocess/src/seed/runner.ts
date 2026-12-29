@@ -6,9 +6,10 @@ import { join } from 'path';
 import { Readable } from 'stream';
 import { pipeline } from 'stream/promises';
 import { $Enums } from '../../../graphql-server/node_modules/@prisma/client';
-import { Extract } from '../extract';
+import { rebuildSite } from './rebuild';
+import { readRelease, publish } from './release';
 import { DataLoader } from '../load';
-import { DataTransformer } from '../transform';
+
 
 import { discoverAvailableQuarters, fetchDol, SeedCandidate, XLSX_CONTENT_TYPE } from './discovery';
 const DEFAULT_FY_START = 2018;
@@ -160,17 +161,17 @@ async function isValidXlsxFile(filePath: string): Promise<boolean> {
   }
 }
 
-export async function ensureFileDownloaded(candidate: SeedCandidate, downloadDir: string): Promise<string> {
+export async function ensureFileDownloaded(candidate: SeedCandidate, downloadDir: string, refresh = false): Promise<string> {
   await mkdir(downloadDir, { recursive: true });
   const destination = join(downloadDir, candidate.fileName);
 
   try {
     await access(destination, constants.F_OK);
-    if (await isValidXlsxFile(destination)) {
+    if (!refresh && await isValidXlsxFile(destination)) {
       return destination;
     }
     // Cached file is not a valid XLSX — remove and re-download
-    await unlink(destination);
+    if (!refresh) await unlink(destination);
   } catch {
     // File does not exist, continue and download
   }
@@ -277,7 +278,7 @@ async function runSeed(args: string[]): Promise<number> {
   }
 
   const loader = new DataLoader();
-  const transformer = new DataTransformer();
+
 
   await loader.connect();
 
@@ -290,6 +291,7 @@ async function runSeed(args: string[]): Promise<number> {
 
   console.log(`Started seed run ${seedRun.id} in ${mode} mode`);
 
+  let changed = false;
   let ingestedCount = 0;
   let skippedCount = 0;
   let failedCount = 0;
@@ -319,44 +321,12 @@ async function runSeed(args: string[]): Promise<number> {
 
       try {
         console.log(`Seeding ${quarterLabel}`);
-        const downloadedPath = await ensureFileDownloaded(candidate, options.downloadDir);
-        let extractedCount = 0;
-        let insertedCount = 0;
-
-        extractedCount = await Extract.extractDataInBatches(
-          downloadedPath,
-          async (rawBatch) => {
-            const transformedData = await transformer.transformData(rawBatch);
-            const loadStats = await loader.addLCADisclosures(transformedData);
-            insertedCount += loadStats.createdLCADisclosures;
-          },
-        );
-
-        ingestedCount += 1;
-
-        await loader.createSeedRunQuarter({
-          seedRunId: seedRun.id,
-          fiscalYear: candidate.fiscalYear,
-          quarter: candidate.quarter,
-          sourceUrl: candidate.sourceUrl,
-          fileName: candidate.fileName,
-          status: $Enums.SeedQuarterStatus.INGESTED,
-          recordCount: extractedCount,
-          ingestedCount: insertedCount,
-          ingestedAt: new Date(),
-        });
-
-        await loader.upsertSeededQuarter({
-          fiscalYear: candidate.fiscalYear,
-          quarter: candidate.quarter,
-          sourceUrl: candidate.sourceUrl,
-          lastRunId: seedRun.id,
-          status: $Enums.SeedQuarterStatus.INGESTED,
-          recordCount: extractedCount,
-          ingestedCount: insertedCount,
-        });
-
-        console.log(`Completed ${quarterLabel}: extracted=${extractedCount}, inserted=${insertedCount}`);
+        const downloadedPath = await ensureFileDownloaded(candidate, options.downloadDir, forced);
+        const data=await readRelease(candidate,downloadedPath);
+        const {report:[stats], links}=await publish(loader.prisma,seedRun.id,[data]);
+        changed ||= !stats.skipped || links > 0;
+        if(stats.skipped)skippedCount++;else ingestedCount++;
+        console.log('Completed',quarterLabel,stats);
       } catch (error) {
         failedCount += 1;
         const message = (error as Error).message;
@@ -373,15 +343,7 @@ async function runSeed(args: string[]): Promise<number> {
           error: message,
         });
 
-        await loader.upsertSeededQuarter({
-          fiscalYear: candidate.fiscalYear,
-          quarter: candidate.quarter,
-          sourceUrl: candidate.sourceUrl,
-          lastRunId: seedRun.id,
-          status: $Enums.SeedQuarterStatus.FAILED,
-          recordCount: 0,
-          ingestedCount: 0,
-        });
+        // A failed attempt must not invalidate the previously published release.
       }
     }
 
@@ -394,8 +356,6 @@ async function runSeed(args: string[]): Promise<number> {
     });
 
     console.log(`Seed run summary -> discovered=${discovered.length}, ingested=${ingestedCount}, skipped=${skippedCount}, failed=${failedCount}`);
-
-    return failedCount > 0 ? 1 : 0;
   } catch (error) {
     const message = (error as Error).message;
     await loader.finalizeSeedRun(seedRun.id, {
@@ -410,6 +370,10 @@ async function runSeed(args: string[]): Promise<number> {
   } finally {
     await loader.disconnect();
   }
+  // Trigger a single build after a successful batch.
+  if (failedCount) return 1;
+  await rebuildSite(changed);
+  return 0;
 }
 
 async function main(): Promise<void> {

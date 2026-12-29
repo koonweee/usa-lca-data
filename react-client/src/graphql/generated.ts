@@ -58,9 +58,9 @@ export type LcaDisclosure = {
   beginDate: Scalars['DateTime']['output'];
   caseNumber: Scalars['ID']['output'];
   caseStatus: Casestatus;
-  decisionDate: Scalars['DateTime']['output'];
+  decisionDate?: Maybe<Scalars['DateTime']['output']>;
   employer: Employer;
-  fullTimePosition: Scalars['Boolean']['output'];
+  fullTimePosition?: Maybe<Scalars['Boolean']['output']>;
   jobTitle?: Maybe<Scalars['String']['output']>;
   normalizedWorksiteCity?: Maybe<Scalars['String']['output']>;
   prevailingWageRateOfPay?: Maybe<Scalars['BigInt']['output']>;
@@ -223,7 +223,7 @@ export type PaginatedLcaDisclosuresQueryVariables = Exact<{
 }>;
 
 
-export type PaginatedLcaDisclosuresQuery = { __typename?: 'Query', lcaDisclosures: { __typename?: 'LCADisclosures', items: Array<{ __typename?: 'LCADisclosure', caseNumber: string, jobTitle?: string | null, socCode: string, fullTimePosition: boolean, receivedDate: Date | string, decisionDate: Date | string, beginDate: Date | string, worksitePostalCode?: string | null, wageRateOfPayFrom?: bigint | null, wageRateOfPayTo?: bigint | null, prevailingWageRateOfPay?: bigint | null, worksiteCity?: string | null, worksiteState?: string | null, wageRateOfPayUnit?: Payunit | null, prevailingWageRateOfPayUnit?: Payunit | null, caseStatus: Casestatus, visaClass: Visaclass, employer: { __typename?: 'Employer', city: string, naicsCode: string, name: string, postalCode: string, state?: string | null, uuid: string }, socJob: { __typename?: 'SOCJob', code: string, title: string } }>, stats: { __typename?: 'LCADisclosureStats', totalCount: number, successPercentage: number } } };
+export type PaginatedLcaDisclosuresQuery = { __typename?: 'Query', lcaDisclosures: { __typename?: 'LCADisclosures', items: Array<{ __typename?: 'LCADisclosure', caseNumber: string, jobTitle?: string | null, socCode: string, fullTimePosition?: boolean | null, receivedDate: Date | string, decisionDate?: Date | string | null, beginDate: Date | string, worksitePostalCode?: string | null, wageRateOfPayFrom?: bigint | null, wageRateOfPayTo?: bigint | null, prevailingWageRateOfPay?: bigint | null, worksiteCity?: string | null, worksiteState?: string | null, wageRateOfPayUnit?: Payunit | null, prevailingWageRateOfPayUnit?: Payunit | null, caseStatus: Casestatus, visaClass: Visaclass, employer: { __typename?: 'Employer', city: string, naicsCode: string, name: string, postalCode: string, state?: string | null, uuid: string }, socJob: { __typename?: 'SOCJob', code: string, title: string } }>, stats: { __typename?: 'LCADisclosureStats', totalCount: number, successPercentage: number } } };
 
 export type PaginatedUniqueEmployersQueryVariables = Exact<{
   filters?: InputMaybe<LcaDisclosureFilters>;

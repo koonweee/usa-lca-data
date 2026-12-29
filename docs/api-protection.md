@@ -12,3 +12,9 @@ The API remains public. These controls bound request work; they are not authenti
 `TRUST_PROXY_HOPS` defaults to `0` for direct access. Production sets `1`: exactly one Traefik hop, no published API host port, and a dedicated ingress network. Express uses the rightmost forwarded address, so caller-injected earlier addresses cannot choose a rate-limit identity. Reassess this setting before changing ingress topology. CORS remains available to browser callers and does not authenticate requests.
 
 Validate with `npm run build` and `npm test` in `graphql-server`. Set `TEST_POSTGRES_CONTAINER` to a disposable PostgreSQL container for migration/search integration tests. Set `TEST_DATABASE_URL` to its local URL to test actual Prisma statement cancellation and pool recovery. Do not use a production database for those fixture tests.
+
+## Singapore explorer
+
+The fixed GET route at `/explorer/v1.json` runs after the same HTTP rate limits and before Apollo. It has no query parameters or user-defined projections. A repeatable-read transaction selects Singapore cases and successful quarter metadata. The response omits raw rows and employer contact fields. It is public and supports gzip, ETag and one minute of browser caching.
+
+Each process shares an in-flight read, keeps both encodings for five minutes and backs off ten seconds after errors. The query reads at most 25,001 cases and returns HTTP 503 if the dataset exceeds 25,000, preventing partial counts or exports. Monitor cold-read time, response bytes and case count. Before reaching 20,000 cases, benchmark against the five-second statement timeout and consider publishing the snapshot atomically during ingestion. Do not raise the limit without measuring mobile parsing and search.

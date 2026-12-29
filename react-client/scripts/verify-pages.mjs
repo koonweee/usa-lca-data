@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const sitemap = await readFile("dist/sitemap.xml", "utf8");
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+const origin = "https://h1b1.work";
+const paths = new Set(urls.map((url) => new URL(url).pathname));
+assert.equal(paths.size, urls.length);
+assert(paths.has("/") && paths.has("/how"));
+const home = await readFile("dist/index.html", "utf8");
+const initial = JSON.parse(
+  home.match(/id="initial-data" type="application\/json">([^<]+)/)[1],
+);
+assert.equal(paths.size, initial.profiles.length + 2);
+assert.equal(
+  (home.match(/class="row entry"/g) || []).length,
+  Math.min(initial.total, 20),
+);
+assert(home.includes('name="google-site-verification"'));
+assert(initial.rows.every((r) => r.items.length === 0));
+for (const path of paths) {
+  const file =
+    path === "/"
+      ? "/index.html"
+      : path === "/how"
+        ? "/how/index.html"
+        : path + ".html";
+  const html = await readFile("dist" + file, "utf8");
+  assert(urls.includes(origin + path));
+  assert(html.includes('rel="canonical" href="' + origin + path + '"'), path);
+  assert(
+    html.includes('property="og:url" content="' + origin + path + '"'),
+    path,
+  );
+  assert.equal((html.match(/<h1>/g) || []).length, 1, path);
+  const schema = JSON.parse(
+    html.match(/type="application\/ld\+json">([^<]+)/)[1],
+  );
+  assert.equal(schema["@type"], path === "/" ? "WebSite" : "BreadcrumbList");
+  if (path !== "/")
+    assert.equal(schema.itemListElement.at(-1).item, origin + path);
+  for (const [, link] of html.matchAll(/href="(\/employers\/[^"]+)"/g))
+    assert(paths.has(link), link);
+  if (path.startsWith("/employers/")) {
+    assert(!html.includes('type="module"'));
+    assert(html.includes("Latest filings") && html.includes("Median salary"));
+  }
+}
+for (const name of ["social", "guide"]) {
+  const png = await readFile("dist/" + name + "-card.png");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+}
+console.log("Verified", paths.size, "canonical pages and both social previews");

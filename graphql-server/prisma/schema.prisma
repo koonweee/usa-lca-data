@@ -28,9 +28,24 @@ model LCADisclosure {
   jobTitle                    String?
   normalizedJobTitle          String?
   socCode                     String
-  fullTimePosition            Boolean
+  fullTimePosition            Boolean?
   receivedDate                DateTime   @db.Date
-  decisionDate                DateTime   @db.Date
+  decisionDate                DateTime?  @db.Date
+  originalCertDate            DateTime?  @db.Date
+  offeredFrom                 Decimal?   @db.Decimal(18, 4)
+  offeredTo                   Decimal?   @db.Decimal(18, 4)
+  prevailingAmount            Decimal?   @db.Decimal(18, 4)
+  totalPositions              Int?
+  newEmployment               Int?
+  continuedEmployment         Int?
+  changePreviousEmployment    Int?
+  newConcurrentEmployment     Int?
+  changeEmployer              Int?
+  amendedPetition             Int?
+  releaseId                   String?    @db.Uuid
+  sourceRow                   Int?
+  release                     DisclosureRelease? @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  qualityFlags                String[]   @default([])
   beginDate                   DateTime   @db.Date
   worksitePostalCode          String?
   worksitePostalCodeValid     Boolean?
@@ -59,6 +74,7 @@ model SOCJob {
 }
 
 model Employer {
+  organizations EmployerOrganization[]
   normalizedName String
   normalizedCity String
   postalCodeValid Boolean @default(false)
@@ -202,4 +218,60 @@ enum SeedQuarterStatus {
   SKIPPED_ALREADY_SEEDED
   INGESTED
   FAILED
+}
+
+model Organization {
+  id          String @id @default(uuid()) @db.Uuid
+  slug        String @unique
+  displayName String
+  domain      String?
+  logoKey     String?
+  careersUrl  String?
+  sourceUrl   String?
+  verifiedAt  DateTime?
+  employers   EmployerOrganization[]
+}
+
+model EmployerOrganization {
+  id             String @id @default(uuid()) @db.Uuid
+  employerUuid   String @db.Uuid
+  organizationId String @db.Uuid
+  evidence       String
+  reviewer       String?
+  validFrom      DateTime @default(now())
+  validTo        DateTime?
+  employer       Employer @relation(fields: [employerUuid], references: [uuid], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  // A partial unique index in the migration limits each employer to one current link.
+  @@index([organizationId])
+}
+
+model DisclosureRelease {
+  id           String @id @default(uuid()) @db.Uuid
+  fiscalYear   Int
+  quarter      Int
+  checksum     String
+  parser       String
+  sourceUrl    String
+  importedAt   DateTime @default(now())
+  runId        String
+  visaCounts   Json
+  observations CaseObservation[]
+  cases        LCADisclosure[]
+  @@unique([fiscalYear, quarter, checksum, parser])
+}
+
+model CaseObservation {
+  releaseId  String @db.Uuid
+  caseNumber String
+  sourceRow  Int
+  source     Json
+  outcome    String
+  before     Json?
+  after      Json?
+  release    DisclosureRelease @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+
+  @@id([releaseId, caseNumber, sourceRow])
+  @@index([caseNumber])
 }

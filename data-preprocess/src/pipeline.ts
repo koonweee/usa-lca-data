@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { Extract } from './extract';
-import { DataTransformer } from './transform';
+import { readRelease, publish } from './seed/release';
+import { identify } from './seed/backfill';
+
 import { DataLoader } from './load';
 import { readdirSync } from 'fs';
 import { join, extname } from 'path';
@@ -86,27 +87,10 @@ export class ETLPipeline {
         console.log(`📄 Processing file ${i + 1}/${files.length}: ${fileName}`);
         
         try {
-          // EXTRACT: Get raw data from xlsx file
-          console.log(`📥 EXTRACT: Reading LCA data from ${fileName}...`);
-          const rawData = await Extract.extractData(fullFilePath);
-          console.log(`✅ Extracted ${rawData.length} records`);
-
-          // TRANSFORM: Process raw data
-          console.log('🔄 TRANSFORM: Processing raw data...');
-          const transformer = new DataTransformer();
-          const transformedData = await transformer.transformData(rawData);
-          console.log(`✅ Transformed data: ${transformedData.length} LCA disclosures`);
-
-          // LOAD: Insert into database
-          console.log('💾 LOAD: Inserting data into database...');
-          await this.loader.addLCADisclosures(transformedData);
-          console.log(`✅ ${fileName} completed successfully`);
-
-          results.push({
-            fileName,
-            success: true,
-            recordCount: transformedData.length
-          });
+          const release = await readRelease(identify(fileName), fullFilePath);
+          const { report } = await publish(this.loader.prisma, null, [release]);
+          console.log(fileName, report);
+          results.push({ fileName, success: true, recordCount: release.records.length });
 
         } catch (error) {
           console.error(`❌ Failed to process ${fileName}:`, error);
@@ -122,6 +106,7 @@ export class ETLPipeline {
 
       // Show summary
       this.showSummary(results, startTime);
+      if (results.some(r => !r.success)) throw Error("One or more disclosures failed");
 
     } catch (error) {
       console.error('❌ ETL Pipeline failed:', error);

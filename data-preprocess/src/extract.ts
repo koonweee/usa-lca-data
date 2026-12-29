@@ -16,12 +16,12 @@ export class Extract {
     const columnMapping: Partial<ColumnMapping> = {};
     const requiredColumns = Object.keys(COLUMN_NAMES_TO_EXTRACT) as Array<keyof RawLCADisclosure>;
     const missingColumns: string[] = [];
-    const optionalWorksiteColumns = new Set(['WORKSITE_CITY', 'WORKSITE_STATE', 'WORKSITE_POSTAL_CODE']);
+    const optionalColumns = new Set(['ORIGINAL_CERT_DATE', 'FULL_TIME_POSITION', 'TOTAL_WORKER_POSITIONS', 'NEW_EMPLOYMENT', 'CONTINUED_EMPLOYMENT', 'CHANGE_PREVIOUS_EMPLOYMENT', 'NEW_CONCURRENT_EMPLOYMENT', 'CHANGE_EMPLOYER', 'AMENDED_PETITION', 'WORKSITE_CITY', 'WORKSITE_STATE', 'WORKSITE_POSTAL_CODE']);
 
     for (const column of requiredColumns) {
       const columnIndex = headers.indexOf(column);
       if (columnIndex === -1) {
-        if (!optionalWorksiteColumns.has(column)) missingColumns.push(column);
+        if (!optionalColumns.has(column)) missingColumns.push(column);
       } else {
         columnMapping[column] = columnIndex;
       }
