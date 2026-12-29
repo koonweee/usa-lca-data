@@ -1,3 +1,5 @@
+import { BookOpen, Search } from "lucide-react";
+
 export default function SiteHeader({
   returnUrl = "/",
   guideUrl,
@@ -5,6 +7,7 @@ export default function SiteHeader({
   returnUrl?: string;
   guideUrl?: string;
 }) {
+  const Icon = guideUrl ? BookOpen : Search;
   return (
     <header>
       <nav className="wrap">
@@ -14,6 +17,7 @@ export default function SiteHeader({
           <span className="work">work</span>
         </a>
         <a className="navitem" href={guideUrl || returnUrl}>
+          <Icon size={17} strokeWidth={1.75} aria-hidden />
           {guideUrl ? "H-1B1 guide" : "Find employers"}
         </a>
       </nav>

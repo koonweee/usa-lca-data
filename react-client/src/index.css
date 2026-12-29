@@ -101,17 +101,33 @@ em {
   font-style: normal;
 }
 .navitem {
-  font-size: 0.98rem;
-  font-weight: 570;
   position: relative;
-  height: 100%;
+  isolation: isolate;
+  min-height: 44px;
+  padding-inline: 12px;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  font-weight: 550;
   color: var(--sub);
+  border-radius: 9px;
 }
-.navitem.active,
+/* Keep a 44px tap target around a quieter 36px button. */
+.navitem::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #f1f1f1;
+}
 .link {
   color: var(--accent);
 }
 @media (hover: hover) and (pointer: fine) {
+  .navitem:hover::before {
+    background: var(--soft);
+  }
   .navitem:hover,
   footer button:hover,
   .icon:hover,
@@ -119,7 +135,6 @@ em {
     color: var(--accent);
   }
 }
-.navitem.active:after,
 .tabs [aria-pressed="true"]:after {
   content: "";
   position: absolute;
@@ -129,12 +144,6 @@ em {
   height: 3px;
   background: var(--bridge);
   border-radius: 3px 3px 0 0;
-}
-.divide {
-  height: 22px;
-  width: 1px;
-  background: var(--line);
-  margin: 0 -4px;
 }
 .hero {
   background: transparent;
@@ -895,13 +904,7 @@ dd {
     gap: 17px;
   }
   .navitem {
-    font-size: 0.885rem;
-    gap: 5px;
-  }
-  nav .full,
-  .divide,
-  .navitem > svg {
-    display: none;
+    font-size: 0.875rem;
   }
 
   h1 {
@@ -1061,11 +1064,9 @@ dd {
   nav {
     gap: 14px;
   }
-  .navitem {
-    font-size: 0.84rem;
-  }
-  .navitem.active:after {
-    height: 2px;
+  .navitem > svg {
+    width: 16px;
+    height: 16px;
   }
 
   h1 {
@@ -1138,7 +1139,7 @@ dd {
     gap: 9px;
   }
   .navitem {
-    font-size: 0.795rem;
+    font-size: 0.8125rem;
   }
   .tabs {
     gap: 10px;
@@ -1278,7 +1279,9 @@ dd {
     background: var(--canvas);
     color: var(--ink);
   }
-  .navitem.active:after,
+  .navitem::before {
+    background: #28282b;
+  }
   .tabs [aria-pressed="true"]:after {
     background: #ee624d;
   }
@@ -1374,10 +1377,6 @@ dd {
 /* Use typography and alignment to separate the search, controls and list. */
 :root {
   --underline: #9c9c9e;
-}
-.navitem {
-  font-weight: 500;
-  font-size: 0.94rem;
 }
 
 #search {
@@ -1639,9 +1638,6 @@ dd {
   .table .name {
     font-size: 1.03rem;
   }
-  .navitem {
-    font-size: 0.88rem;
-  }
 }
 @media (max-width: 540px) {
   #search {
@@ -1658,15 +1654,6 @@ dd {
   }
   .actions {
     gap: 18px;
-  }
-  .navitem {
-    font-size: 0.81rem;
-  }
-  nav {
-    gap: 16px;
-  }
-  .navitem .full {
-    display: inline;
   }
 }
 @media (max-width: 410px) {
@@ -2057,10 +2044,8 @@ dialog.about {
 .profile .related { display: flex; flex-direction: column; align-items: start; gap: 10px; }
 .profile .related a { display: block; overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) {
-  .profile a:not(.primary):hover, .buttons .link:hover { color: var(--accent); text-decoration: underline; }
+  .profile a:not(.primary):hover { color: var(--accent); text-decoration: underline; }
 }
-.buttons .link { padding: 10px; }
-.buttons { flex-wrap: wrap; }
 
 /* Touch browsers can keep :hover active long after a gesture ends. */
 @media (hover: hover) and (pointer: fine) {

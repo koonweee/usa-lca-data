@@ -19,6 +19,7 @@ export async function verifyPages(dir) {
   );
   assert(home.includes('name="google-site-verification"'));
   assert(initial.rows.every((r) => r.items.length === 0));
+  const links = new Map();
   for (const path of paths) {
     const file =
       path === "/"
@@ -40,13 +41,23 @@ export async function verifyPages(dir) {
     assert.equal(schema["@type"], path === "/" ? "WebSite" : "BreadcrumbList");
     if (path !== "/")
       assert.equal(schema.itemListElement.at(-1).item, origin + path);
-    for (const [, link] of html.matchAll(/href="(\/employers\/[^"]+)"/g))
+    const destinations = [];
+    for (const [, link] of html.matchAll(/<a\b[^>]*?\bhref="(\/employers\/[^"]+)"/g)) {
       assert(paths.has(link), link);
+      destinations.push(link);
+    }
+    links.set(path, destinations);
     if (path.startsWith("/employers/")) {
       assert(!html.includes('type="module"'));
       assert(html.includes("Latest filings") && html.includes("Median salary"));
     }
   }
+  // All profiles must remain discoverable without opening a drawer or running JS.
+  const reachable = new Set(["/", "/how"]);
+  for (const page of reachable) {
+    for (const link of links.get(page)) reachable.add(link);
+  }
+  assert.deepEqual(reachable, paths, "Unreachable employer profile");
   for (const name of ["social", "guide"]) {
     const png = await readFile(dir + "/" + name + "-card.png");
     assert.equal(png.readUInt32BE(16), 1200);

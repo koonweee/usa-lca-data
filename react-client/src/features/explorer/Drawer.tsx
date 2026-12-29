@@ -22,7 +22,6 @@ import Logo from "./Logo";
 export type Panel = "about" | Result;
 type Props = {
   panel: Panel;
-  paths: Map<string, string>;
   open: (panel: Panel | null) => void;
   employers: Employer[];
   years: string[];
@@ -57,8 +56,7 @@ export function Profile({
   years,
   open,
   viewAll,
-  profilePath,
-}: { company: Employer; years: string[]; profilePath?: string } & Partial<
+}: { company: Employer; years: string[] } & Partial<
   Pick<Props, "open" | "viewAll">
 >) {
   const Heading = open ? "h3" : "h2";
@@ -87,11 +85,6 @@ export function Profile({
         >
           {link ? "Visit careers site" : "Search for careers"}
         </a>
-        {profilePath && (
-          <a className="link" href={profilePath}>
-            Full employer profile
-          </a>
-        )}
       </div>
       <p>
         {open && "Figures reflect your current filters. "}Median salary uses the
@@ -286,7 +279,6 @@ function About({ quarters, lastSeededAt }: Coverage) {
 }
 export default function Drawer({
   panel,
-  paths,
   open,
   employers,
   years,
@@ -337,7 +329,6 @@ export default function Drawer({
         <About {...coverage} />
       ) : "items" in panel ? (
         <Profile
-          profilePath={paths.get(panel.name)}
           company={panel}
           years={years}
           open={open}

@@ -169,7 +169,6 @@ export default function App({ initial }: { initial?: FirstPage }) {
       {panel && data && (
         <Drawer
           panel={panel}
-          paths={paths}
           open={open}
           employers={employers}
           coverage={data.coverage}
