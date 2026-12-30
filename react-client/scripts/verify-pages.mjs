@@ -34,6 +34,10 @@ export async function verifyPages(dir) {
       html.includes('property="og:url" content="' + origin + path + '"'),
       path,
     );
+    const card = path === "/how" ? "guide" : "social";
+    const image = origin + "/" + card + "-card.png?v=skyline";
+    assert(html.includes('property="og:image" content="' + image + '"'), path);
+    assert(html.includes('name="twitter:image" content="' + image + '"'), path);
     assert.equal((html.match(/<h1>/g) || []).length, 1, path);
     const schema = JSON.parse(
       html.match(/type="application\/ld\+json">([^<]+)/)[1],

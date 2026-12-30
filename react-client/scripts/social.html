@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>h1b1.work social previews</title>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("../public/dm.woff2") format("woff2");
+      font-weight: 100 1000;
+    }
+    body {
+      margin: 0;
+      width: 1200px;
+      height: 630px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 42px;
+      color-scheme: dark;
+      background: #141415;
+      color: #fafafa;
+      font: 650 96px/1.1 "DM Sans", sans-serif;
+      letter-spacing: -0.056em;
+    }
+    img { width: 1050px; }
+    .wordmark {
+      display: flex;
+      align-items: baseline;
+      font-size: 150px;
+      letter-spacing: -0.056em;
+      font-weight: 820;
+    }
+    .dot {
+      align-self: flex-end;
+      background: #ee624d;
+      width: 0.16em;
+      height: 0.16em;
+      margin: 0 0.075em 0.19em 0.115em;
+    }
+    .work { font-weight: 545; letter-spacing: -0.045em; }
+    #guide { display: none; order: 1; }
+    #guide:target { display: block; }
+    #guide:target ~ .wordmark { font-size: 58px; order: -1; }
+  </style>
+  <body>
+    <div id="guide">H-1B1 visa guide</div>
+    <img src="../public/skyline.svg" alt="From Singapore to San Francisco">
+    <div class="wordmark">h1b1<span class="dot"></span><span class="work">work</span></div>
+    <script>
+      Promise.all([
+        document.fonts.load('650 96px "DM Sans"'),
+        document.images[0].decode(),
+      ]).then(() => { document.body.dataset.ready = ""; });
+    </script>
+  </body>
+</html>

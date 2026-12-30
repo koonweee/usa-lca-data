@@ -23,3 +23,14 @@ The SG container serves the initial build immediately. With `REFRESH_API_ORIGIN`
 Run `node --test scripts/check-refresh.mjs` after building to exercise a synthetic import, stale cache, failed generation, recovery and removal of obsolete profiles. Use the Nginx config with the Docker layout. Other static hosts can publish `dist/` and use the optional importer HTTPS hook `SITE_REBUILD_HOOK` instead. Keep it unset on SG. Code releases and manual organization changes still need a new web image.
 
 After the first public deploy, use the HTML tag option in Google Search Console for `https://h1b1.work/`, then submit `sitemap.xml`. Inspect the root, the guide and a sample employer URL. Compare organic clicks, impressions and click-through rates for those groups after indexing, separating branded searches from employer and visa questions.
+
+## Social previews
+
+The checked-in 1200 × 630 PNGs use the site font and skyline. To regenerate them from this directory with Playwright and Chromium installed, run the following commands. The normal site build needs neither dependency.
+
+```sh
+npx playwright screenshot --viewport-size=1200,630 --wait-for-selector='body[data-ready]' "file://$PWD/scripts/social.html" public/social-card.png
+npx playwright screenshot --viewport-size=1200,630 --wait-for-selector='body[data-ready]' "file://$PWD/scripts/social.html#guide" public/guide-card.png
+```
+
+When replacing artwork, update the image version in both HTML files and the page verifier so fresh crawls request a new URL.
