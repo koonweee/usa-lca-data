@@ -35,7 +35,7 @@ export async function verifyPages(dir) {
       path,
     );
     const card = path === "/how" ? "guide" : "social";
-    const image = origin + "/" + card + "-card.png?v=skyline";
+    const image = origin + "/" + card + "-card.png?v=skyline2";
     assert(html.includes('property="og:image" content="' + image + '"'), path);
     assert(html.includes('name="twitter:image" content="' + image + '"'), path);
     assert.equal((html.match(/<h1>/g) || []).length, 1, path);

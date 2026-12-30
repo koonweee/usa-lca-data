@@ -16,18 +16,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 42px;
+      gap: 0;
       color-scheme: dark;
       background: #141415;
       color: #fafafa;
       font: 650 96px/1.1 "DM Sans", sans-serif;
       letter-spacing: -0.056em;
     }
-    img { width: 1050px; }
+    img { width: 1030px; margin-bottom: 34px; }
     .wordmark {
       display: flex;
       align-items: baseline;
-      font-size: 150px;
+      font-size: 136px;
       letter-spacing: -0.056em;
       font-weight: 820;
     }
@@ -39,14 +39,29 @@
       margin: 0 0.075em 0.19em 0.115em;
     }
     .work { font-weight: 545; letter-spacing: -0.045em; }
-    #guide { display: none; order: 1; }
-    #guide:target { display: block; }
-    #guide:target ~ .wordmark { font-size: 58px; order: -1; }
+    .subtitle {
+      order: 2;
+      margin-top: 16px;
+      color: #ceced0;
+      font-size: 50px;
+      font-weight: 460;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    #guide, .audience { display: none; }
+    #guide:target { display: block; order: 1; font-size: 100px; letter-spacing: -0.056em; }
+    #guide:target ~ .wordmark { order: -1; font-size: 54px; margin-bottom: 28px; }
+    #guide:target ~ img { width: 960px; margin-bottom: 30px; }
+    #guide:target ~ .jobs { display: none; }
+    #guide:target ~ .audience { display: block; margin-top: 12px; font-size: 44px; }
   </style>
   <body>
     <div id="guide">H-1B1 visa guide</div>
     <img src="../public/skyline.svg" alt="From Singapore to San Francisco">
     <div class="wordmark">h1b1<span class="dot"></span><span class="work">work</span></div>
+    <div class="subtitle jobs">U.S. jobs for Singaporeans</div>
+    <div class="subtitle audience">For Singaporeans and U.S. employers</div>
     <script>
       Promise.all([
         document.fonts.load('650 96px "DM Sans"'),
